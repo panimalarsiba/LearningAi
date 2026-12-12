@@ -1,0 +1,53 @@
+=== M25 WATCHDOG, RESTART & STORAGE CLEANUP ===
+-rw-rw-rw- 1 codespace codespace 20678 Dec 11 11:42 frigate/record/cleanup.py
+-rw-rw-rw- 1 codespace codespace 14930 Dec 11 11:42 frigate/storage.py
+-rw-rw-rw- 1 codespace codespace 12207 Dec 11 11:42 frigate/test/test_camera_watchdog.py
+-rw-rw-rw- 1 codespace codespace  1789 Dec 11 11:42 frigate/test/test_restart_frigate.py
+frigate/util/services.py:43:def restart_frigate():
+frigate/util/ffmpeg.py:46:def start_or_restart_ffmpeg(
+frigate/util/media.py:27:    RecordingsToDelete,
+frigate/util/media.py:175:            RecordingsToDelete.create_table(temporary=True)
+frigate/util/media.py:179:                RecordingsToDelete.insert_many(
+frigate/util/media.py:188:                            RecordingsToDelete.select(RecordingsToDelete.id)
+frigate/jobs/export.py:245:    def _restart_dead_workers_locked(self) -> None:
+frigate/models.py:145:class RecordingsToDelete(Model):
+frigate/test/test_watchdog_notices.py:16:    def test_stuck_restart_raises_notice(self):
+frigate/test/test_go2rtc_pid_stats.py:56:    def test_snapshot_follows_go2rtc_restart(self):
+frigate/test/test_wall_clock_step.py:12:class TestDetectorWatchdogClock(unittest.TestCase):
+frigate/test/test_detector_restart.py:28:    def test_restart_is_abandoned_when_inference_recovers(
+frigate/test/test_detector_restart.py:47:    def test_restart_force_kills_detector_that_remains_stuck(
+frigate/test/test_skipped_detections.py:51:    def test_a_dip_restarts_the_hold(self):
+frigate/test/test_analytics_reporter.py:105:    def test_a_restart_inside_the_interval_does_not_send(self):
+frigate/test/test_analytics_reporter.py:149:    def test_a_restart_with_saved_state_keeps_the_baseline(self):
+frigate/test/test_review_classification_state.py:67:    def test_interrupted_verification_restarts_the_first_sighting(self):
+frigate/test/test_camera_watchdog.py:66:class TestCameraWatchdogReset(unittest.TestCase):
+frigate/test/test_camera_watchdog.py:99:class TestCameraWatchdogStop(unittest.TestCase):
+frigate/test/test_camera_watchdog.py:145:class TestCameraWatchdogStreamHealth(unittest.TestCase):
+frigate/test/test_camera_watchdog.py:218:    def test_restart_grace_suppresses_repeat_staleness(self):
+frigate/test/test_camera_watchdog.py:239:    def test_restart_grace_is_per_stream(self):
+frigate/test/test_env.py:504:    def test_new_secret_resolves_without_restart(self):
+frigate/test/test_ws_auth.py:80:    def test_viewer_blocked_from_restart(self):
+frigate/test/test_ws_auth.py:127:    def test_admin_can_send_restart(self):
+=== M25 CONFIG & MIGRATION ANCHORS ===
+-rw-rw-rw- 1 codespace codespace 12706 Dec 11 11:42 frigate/test/test_config_migration.py
+-rw-rw-rw- 1 codespace codespace 22747 Dec 11 11:42 frigate/test/test_storage.py
+migrations/024_create_export_table.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/031_create_trigger_table.py:30:def migrate(migrator, database, fake=False, **kwargs):
+migrations/034_add_export_case_to_exports.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/011_update_indexes.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/028_optional_event_thumbnail.py:31:def migrate(migrator, database, fake=False, **kwargs):
+migrations/039_add_perf_indexes.py:13:def migrate(migrator, database, fake=False, **kwargs):
+migrations/036_add_recordings_stream_metadata.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/003_create_recordings_table.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/009_add_object_filter_ratio.py:31:def migrate(migrator, database, fake=False, **kwargs):
+migrations/025_create_user_table.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/030_create_user_review_status.py:34:def migrate(migrator, database, fake=False, **kwargs):
+migrations/030_create_user_review_status.py:56:    def migrate_data():
+migrations/013_create_timeline_table.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/035_add_motion_heatmap.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/018_add_dbfs.py:31:def migrate(migrator, database, fake=False, **kwargs):
+migrations/027_create_explore_index.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/010_add_plus_image_id.py:31:def migrate(migrator, database, fake=False, **kwargs):
+migrations/037_add_recordings_stream_index.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/020_update_index_recordings.py:29:def migrate(migrator, database, fake=False, **kwargs):
+migrations/008_add_sub_label.py:31:def migrate(migrator, database, fake=False, **kwargs):

@@ -1,0 +1,179 @@
+=== M18 DETECTOR BASE CONTRACT & PLUGINS ===
+import logging
+import queue
+import threading
+import time
+from abc import ABC, abstractmethod
+from collections import deque
+from multiprocessing import Queue, Value
+from multiprocessing.synchronize import Event as MpEvent
+from typing import Any
+
+import numpy as np
+import zmq
+
+from frigate.comms.object_detector_signaler import (
+    ObjectDetectorPublisher,
+    ObjectDetectorSubscriber,
+)
+from frigate.config import FrigateConfig
+from frigate.const import PROCESS_PRIORITY_HIGH
+from frigate.detectors import create_detector
+from frigate.detectors.detector_config import (
+    BaseDetectorConfig,
+    InputDTypeEnum,
+    ModelConfig,
+)
+from frigate.util.builtin import EventsPerSecond, InferenceSpeed, load_labels
+from frigate.util.image import SharedMemoryFrameManager, UntrackedSharedMemory
+from frigate.util.process import FrigateProcess
+
+from .util import tensor_transform
+
+logger = logging.getLogger(__name__)
+
+
+class ObjectDetector(ABC):
+    @abstractmethod
+    def detect(self, tensor_input: np.ndarray, threshold: float = 0.4) -> list:
+        pass
+
+
+class BaseLocalDetector(ObjectDetector):
+    def __init__(
+        self,
+        detector_config: BaseDetectorConfig | None = None,
+        labels: str | None = None,
+        stop_event: MpEvent | None = None,
+    ) -> None:
+        self.fps = EventsPerSecond()
+        if labels is None:
+            self.labels: dict[int, str] = {}
+        else:
+            self.labels = load_labels(labels)
+
+        if detector_config and detector_config.model:
+            self.input_transform = tensor_transform(detector_config.model.input_tensor)
+            self.dtype = detector_config.model.input_dtype
+        else:
+            self.input_transform = None
+            self.dtype = InputDTypeEnum.int
+
+        self.detect_api = create_detector(detector_config)
+
+        # If the detector supports stop_event, pass it
+        if hasattr(self.detect_api, "set_stop_event") and stop_event:
+            self.detect_api.set_stop_event(stop_event)
+
+    def _transform_input(self, tensor_input: np.ndarray) -> np.ndarray:
+        # If the detector supports input transform offloading, return the frame unmodified
+        if getattr(self.detect_api, "input_transform_offload", False) is True:
+            return tensor_input
+
+        if self.input_transform:
+            tensor_input = np.transpose(tensor_input, self.input_transform)
+
+        if self.dtype == InputDTypeEnum.float:
+            tensor_input = tensor_input.astype(np.float32)
+            tensor_input /= 255
+        elif self.dtype == InputDTypeEnum.float_denorm:
+            tensor_input = tensor_input.astype(np.float32)
+
+total 240
+drwxrwxrwx+ 2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 3 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-  1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-  1 codespace codespace 41769 Dec 11 11:42 axelera.py
+-rw-rw-rw-  1 codespace codespace  4143 Dec 11 11:42 axengine.py
+-rw-rw-rw-  1 codespace codespace  1771 Dec 11 11:42 cpu_tfl.py
+-rw-rw-rw-  1 codespace codespace 42344 Dec 11 11:42 deepx.py
+-rw-rw-rw-  1 codespace codespace  2598 Dec 11 11:42 edgetpu_tfl.py
+-rwxrwxrwx  1 codespace codespace 17689 Dec 11 11:42 hailo.py
+-rw-rw-rw-  1 codespace codespace 36662 Dec 11 11:42 memryx.py
+-rw-rw-rw-  1 codespace codespace  5058 Dec 11 11:42 onnx.py
+-rw-rw-rw-  1 codespace codespace  9034 Dec 11 11:42 openvino.py
+-rw-rw-rw-  1 codespace codespace 11859 Dec 11 11:42 rknn.py
+-rw-rw-rw-  1 codespace codespace  3741 Dec 11 11:42 synaptics.py
+-rw-rw-rw-  1 codespace codespace  1345 Dec 11 11:42 teflon_tfl.py
+-rw-rw-rw-  1 codespace codespace 12930 Dec 11 11:42 tensorrt.py
+-rw-rw-rw-  1 codespace codespace 14442 Dec 11 11:42 zmq_ipc.py
+=== M18 GENAI PLUGINS ===
+total 148
+drwxrwxrwx+ 2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 3 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-  1 codespace codespace    30 Dec 11 11:42 __init__.py
+-rw-rw-rw-  1 codespace codespace  3176 Dec 11 11:42 azure-openai.py
+-rw-rw-rw-  1 codespace codespace 40643 Dec 11 11:42 gemini.py
+-rw-rw-rw-  1 codespace codespace 38325 Dec 11 11:42 llama_cpp.py
+-rw-rw-rw-  1 codespace codespace 26419 Dec 11 11:42 ollama.py
+-rw-rw-rw-  1 codespace codespace 22531 Dec 11 11:42 openai.py
+"""Ollama Provider for Frigate AI."""
+
+import base64
+import binascii
+import json
+import logging
+from collections.abc import AsyncGenerator
+from typing import Any
+
+import numpy as np
+from httpx import HTTPError
+from ollama import AsyncClient as OllamaAsyncClient
+from ollama import Client as ApiClient
+from ollama import ResponseError
+
+from frigate.config import GenAIProviderEnum
+from frigate.genai import GenAIClient, register_genai_provider
+from frigate.genai.utils import (
+    interleave_images,
+    parse_tool_calls_from_message,
+    to_jpeg,
+)
+
+logger = logging.getLogger(__name__)
+
+
+def _extract_ollama_stats(response: Any) -> dict[str, Any] | None:
+    """Build a stats dict from Ollama's response metadata.
+
+    Ollama reports eval_count/eval_duration (generation) and
+    prompt_eval_count (context size). Durations are nanoseconds.
+    """
+    if not response:
+        return None
+    if hasattr(response, "get"):
+=== M18 EXTENSION & CONTRIBUTION DOCS ===
+total 76
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 10 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 api.md
+-rw-rw-rw-   1 codespace codespace 13014 Dec 11 11:42 home-assistant.md
+-rw-rw-rw-   1 codespace codespace  4637 Dec 11 11:42 homekit.md
+-rw-rw-rw-   1 codespace codespace 25178 Dec 11 11:42 mqtt.md
+-rw-rw-rw-   1 codespace codespace  3255 Dec 11 11:42 plus.md
+-rw-rw-rw-   1 codespace codespace  9068 Dec 11 11:42 third_party_extensions.md
+---
+id: third_party_extensions
+title: Third Party Extensions
+---
+
+Being open source, others have the possibility to modify and extend the rich functionality Frigate already offers.
+This page is meant to be an overview over additions one can make to the home NVR setup. The list is not exhaustive and can be extended via PR to the Frigate docs. Most of these services are designed to interface with Frigate's unauthenticated api over port 5000.
+
+:::warning
+
+This page does not recommend or rate the presented projects.
+Please use your own knowledge to assess and vet them before you install anything on your system.
+
+:::
+
+## Cameras and Streaming
+
+Tools that help get video from your cameras into Frigate, or change how Frigate's video is delivered.
+
+### [frigate-abr](https://github.com/007hacky007/frigate-abr)
+
+[frigate-abr](https://github.com/007hacky007/frigate-abr) is a drop-in Docker image of Frigate that adds adaptive bitrate (ABR) playback for recordings: a sidecar transcodes footage to lower quality tiers on demand, for reviewing over slow remote connections. Segments are transcoded when played and cached, so no additional stream is recorded. Frigate itself is not modified.
+
+### [reostream](https://github.com/VoltTech21/reostream)
+

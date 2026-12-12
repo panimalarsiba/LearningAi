@@ -1,0 +1,76 @@
+=== M20 EXAMPLE CONFIG & INSTALLATION DOCS ===
+mqtt:
+  host: mqtt
+
+cameras:
+  test:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/car-stopping.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles:
+            - detect
+            - rtmp
+    detect:
+      height: 1080
+      width: 1920
+      fps: 5
+34-
+35-- `/config`: Used to store the Frigate config file and sqlite database. You will also see a few files alongside the database file while Frigate is running.
+36-- `/media/frigate/clips`: Used for snapshot storage. In the future, it will likely be renamed from `clips` to `snapshots`. The file structure here cannot be modified and isn't intended to be browsed or managed manually.
+37-- `/media/frigate/recordings`: Internal system storage for recording segments. The file structure here cannot be modified and isn't intended to be browsed or managed manually.
+38-- `/media/frigate/exports`: Storage for clips and timelapses that have been exported via the WebUI or API.
+39:- `/tmp/cache`: Cache location for recording segments. Initial recordings are written here before being checked and converted to mp4 and moved to the recordings folder. Segments generated via the `clip.mp4` endpoints are also concatenated and processed here. It is recommended to use a [`tmpfs`](https://docs.docker.com/storage/tmpfs/) mount for this.
+40-- `/dev/shm`: Internal cache for raw decoded frames in shared memory. It is not recommended to modify this directory or map it with docker. The minimum size is impacted by the `shm-size` calculations below.
+41-
+42-### Ports
+43-
+44-The following ports are used by Frigate and can be mapped via docker as required.
+--
+60-    ...
+61-    volumes:
+62-      - /path/to/your/config:/config
+63-      - /path/to/your/storage:/media/frigate
+64-      - type: tmpfs # 1GB In-memory filesystem for recording segment storage
+65:        target: /tmp/cache
+66-        tmpfs:
+67-          size: 1000000000
+68-    ...
+69-```
+70-
+--
+76-
+77-### Calculating required shm-size
+78-
+79-Frigate utilizes shared memory to store frames during processing. The default `shm-size` provided by Docker is **64MB**.
+80-
+81:Frigate needs about **210MB** for **2 cameras** detecting at **720p**. If Frigate is exiting with "Bus error" messages, it is likely because you have too many high resolution cameras and you need to specify a higher shm size, using [`--shm-size`](https://docs.docker.com/engine/reference/run/#runtime-constraints-on-resources) (or [`service.shm_size`](https://docs.docker.com/compose/compose-file/compose-file-v2/#shm_size) in Docker Compose). If raising the shm size does not help, check your [process and file limits](#process-and-file-limits) as well.
+82-
+83-The Frigate container also stores logs and an nginx cache in shm, which can take up to **50MB**. The calculator below includes this, along with room for 2 cameras added while Frigate is running. Its result holds about 25 frames per camera, a little above the 20 frame minimum Frigate warns below. Frigate keeps up to 50 when there is room, which gives slow processes more time to read each frame.
+84-
+85-<ShmCalculator/>
+86-
+--
+358-
+359-```bash
+360-  docker run -d \
+361-    --name frigate-memx \
+=== M20 DOCKER & NGINX/GO2RTC LAYOUT ===
+total 48
+drwxrwxrwx+ 12 codespace codespace 4096 Dec 11 11:42 .
+drwxrwxrwx+ 16 codespace codespace 4096 Dec 11 11:42 ..
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 deepx
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 hailo8l
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 main
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 memryx
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 migration
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 rockchip
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 rocm
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 rpi
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 synaptics
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 tensorrt
+total 20
+drwxrwxrwx+ 2 codespace codespace 4096 Dec 11 11:42 .
+drwxrwxrwx+ 6 codespace codespace 4096 Dec 11 11:42 ..
+-rw-rw-rw-  1 codespace codespace 7981 Dec 11 11:42 create_config.py
+-rw-rw-rw-  1 codespace codespace 3119 Dec 11 11:42 prepare_homekit.py

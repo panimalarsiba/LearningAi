@@ -1,0 +1,131 @@
+=== API ROUTES ===
+total 640
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace   778 Dec 11 11:42 analytics.py
+-rw-rw-rw-   1 codespace codespace 67765 Dec 11 11:42 app.py
+-rw-rw-rw-   1 codespace codespace 53881 Dec 11 11:42 auth.py
+-rw-rw-rw-   1 codespace codespace 57800 Dec 11 11:42 camera.py
+-rw-rw-rw-   1 codespace codespace 72964 Dec 11 11:42 chat.py
+-rw-rw-rw-   1 codespace codespace  4791 Dec 11 11:42 chat_util.py
+-rw-rw-rw-   1 codespace codespace 46094 Dec 11 11:42 classification.py
+-rw-rw-rw-   1 codespace codespace  2390 Dec 11 11:42 config_util.py
+-rw-rw-rw-   1 codespace codespace  9536 Dec 11 11:42 debug_replay.py
+drwxrwxrwx+  5 codespace codespace  4096 Dec 11 11:42 defs
+-rw-rw-rw-   1 codespace codespace 75180 Dec 11 11:42 event.py
+-rw-rw-rw-   1 codespace codespace 41661 Dec 11 11:42 export.py
+-rw-rw-rw-   1 codespace codespace  7266 Dec 11 11:42 fastapi_app.py
+-rw-rw-rw-   1 codespace codespace  1817 Dec 11 11:42 hardware.py
+-rw-rw-rw-   1 codespace codespace 67312 Dec 11 11:42 media.py
+-rw-rw-rw-   1 codespace codespace 11986 Dec 11 11:42 media_auth.py
+-rw-rw-rw-   1 codespace codespace 10320 Dec 11 11:42 motion_search.py
+-rw-rw-rw-   1 codespace codespace  3453 Dec 11 11:42 notices.py
+-rw-rw-rw-   1 codespace codespace  4077 Dec 11 11:42 notification.py
+-rw-rw-rw-   1 codespace codespace   883 Dec 11 11:42 plus_util.py
+-rw-rw-rw-   1 codespace codespace  6775 Dec 11 11:42 preview.py
+-rw-rw-rw-   1 codespace codespace 19690 Dec 11 11:42 record.py
+-rw-rw-rw-   1 codespace codespace 28899 Dec 11 11:42 review.py
+frigate/api/event.py:76:def _build_attribute_filter_clause(attributes: str):
+frigate/api/event.py:95:@router.get(
+frigate/api/event.py:102:def events(
+frigate/api/event.py:377:@router.get(
+frigate/api/event.py:386:def events_explore(
+frigate/api/event.py:419:    def event_generator():
+frigate/api/event.py:441:    def process_events():
+frigate/api/event.py:488:@router.get(
+frigate/api/event.py:497:async def event_ids(ids: str, request: Request):
+frigate/api/event.py:519:@router.get(
+frigate/api/event.py:527:def events_search(
+frigate/api/event.py:904:@router.get("/events/summary", dependencies=[Depends(allow_any_authenticated())])
+frigate/api/event.py:905:def events_summary(
+frigate/api/event.py:1011:@router.get(
+frigate/api/event.py:1018:async def event(event_id: str, request: Request):
+frigate/api/event.py:1027:@router.post(
+frigate/api/event.py:1036:async def send_to_plus(request: Request, event_id: str, body: SubmitPlusBody = None):
+frigate/api/event.py:1171:@router.put(
+frigate/api/event.py:1180:async def false_positive(request: Request, event_id: str):
+frigate/api/event.py:1272:@router.post(
+frigate/api/event.py:1281:async def set_sub_label(
+frigate/api/event.py:1331:@router.post(
+frigate/api/event.py:1340:async def set_plate(
+frigate/api/event.py:1391:@router.post(
+frigate/api/event.py:1401:async def set_attributes(
+=== DATABASE MODELS & MIGRATIONS ===
+16:class Event(Model):
+53:class Timeline(Model):
+62:class Regions(Model):
+68:class Recordings(Model):
+90:class ExportCase(Model):
+98:class Export(Model):
+116:class ReviewSegment(Model):
+126:class UserReviewStatus(Model):
+131:    class Meta:
+135:class Previews(Model):
+145:class RecordingsToDelete(Model):
+148:    class Meta:
+152:class User(Model):
+175:class Trigger(Model):
+186:    class Meta:
+190:class Notice(Model):
+204:class NoticeStats(Model):
+total 172
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 .
+drwxrwxrwx+ 16 codespace codespace 4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace 1756 Dec 11 11:42 001_create_events_table.py
+-rw-rw-rw-   1 codespace codespace 1479 Dec 11 11:42 002_add_clip_snapshot.py
+-rw-rw-rw-   1 codespace codespace 1865 Dec 11 11:42 003_create_recordings_table.py
+-rw-rw-rw-   1 codespace codespace 1536 Dec 11 11:42 004_add_bbox_region_area.py
+-rw-rw-rw-   1 codespace codespace 1327 Dec 11 11:42 005_make_end_time_nullable.py
+-rw-rw-rw-   1 codespace codespace 1603 Dec 11 11:42 006_add_motion_active_objects.py
+-rw-rw-rw-   1 codespace codespace 1504 Dec 11 11:42 007_add_retain_indefinitely.py
+-rw-rw-rw-   1 codespace codespace 1418 Dec 11 11:42 008_add_sub_label.py
+-rw-rw-rw-   1 codespace codespace 1454 Dec 11 11:42 009_add_object_filter_ratio.py
+-rw-rw-rw-   1 codespace codespace 1418 Dec 11 11:42 010_add_plus_image_id.py
+-rw-rw-rw-   1 codespace codespace 1559 Dec 11 11:42 011_update_indexes.py
+-rw-rw-rw-   1 codespace codespace 1428 Dec 11 11:42 012_add_segment_size.py
+-rw-rw-rw-   1 codespace codespace 1805 Dec 11 11:42 013_create_timeline_table.py
+-rw-rw-rw-   1 codespace codespace 1629 Dec 11 11:42 014_event_updates_for_fp.py
+-rw-rw-rw-   1 codespace codespace 1478 Dec 11 11:42 015_event_refactor.py
+-rw-rw-rw-   1 codespace codespace  338 Dec 11 11:42 016_sublabel_increase.py
+-rw-rw-rw-   1 codespace codespace 1364 Dec 11 11:42 017_update_indexes.py
+=== COMMS & DISPATCH ===
+total 204
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace  1114 Dec 11 11:42 base_communicator.py
+-rw-rw-rw-   1 codespace codespace  1971 Dec 11 11:42 config_updater.py
+-rw-rw-rw-   1 codespace codespace  1142 Dec 11 11:42 detections_updater.py
+-rw-rw-rw-   1 codespace codespace 56009 Dec 11 11:42 dispatcher.py
+-rw-rw-rw-   1 codespace codespace  3000 Dec 11 11:42 embeddings_updater.py
+-rw-rw-rw-   1 codespace codespace  1275 Dec 11 11:42 event_metadata_updater.py
+-rw-rw-rw-   1 codespace codespace  1661 Dec 11 11:42 events_updater.py
+-rw-rw-rw-   1 codespace codespace  3441 Dec 11 11:42 inter_process.py
+-rw-rw-rw-   1 codespace codespace 33674 Dec 11 11:42 mqtt.py
+-rw-rw-rw-   1 codespace codespace  2764 Dec 11 11:42 object_detector_signaler.py
+-rw-rw-rw-   1 codespace codespace  1248 Dec 11 11:42 recordings_updater.py
+-rw-rw-rw-   1 codespace codespace   721 Dec 11 11:42 review_updater.py
+-rw-rw-rw-   1 codespace codespace  6984 Dec 11 11:42 runtime_state.py
+-rw-rw-rw-   1 codespace codespace 28258 Dec 11 11:42 webpush.py
+-rw-rw-rw-   1 codespace codespace 24496 Dec 11 11:42 ws.py
+-rw-rw-rw-   1 codespace codespace  3046 Dec 11 11:42 zmq_proxy.py
+=== WEB FRONTEND ===
+total 80
+drwxrwxrwx+ 12 codespace codespace 4096 Dec 11 11:42 .
+drwxrwxrwx+  9 codespace codespace 4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace 7073 Dec 11 11:42 App.tsx
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 api
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 assets
+drwxrwxrwx+ 29 codespace codespace 4096 Dec 11 11:42 components
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 context
+-rw-rw-rw-   1 codespace codespace   41 Dec 11 11:42 env.ts
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 hooks
+-rw-rw-rw-   1 codespace codespace 4941 Dec 11 11:42 index.css
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 lib
+-rw-rw-rw-   1 codespace codespace  281 Dec 11 11:42 login.tsx
+-rw-rw-rw-   1 codespace codespace  288 Dec 11 11:42 main.tsx
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 pages
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 types
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 utils
+drwxrwxrwx+ 12 codespace codespace 4096 Dec 11 11:42 views
+-rw-rw-rw-   1 codespace codespace   38 Dec 11 11:42 vite-env.d.ts

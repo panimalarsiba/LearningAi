@@ -1,0 +1,39 @@
+=== M24 DETECTOR & HWACCEL DOCS ===
+-rw-rw-rw- 1 codespace codespace  2231 Dec 11 11:42 docs/docs/configuration/hardware_acceleration_enrichments.md
+-rw-rw-rw- 1 codespace codespace 22049 Dec 11 11:42 docs/docs/configuration/hardware_acceleration_video.md
+-rw-rw-rw- 1 codespace codespace 48213 Dec 11 11:42 docs/docs/configuration/object_detectors.md
+frigate/detectors/detector_config.py:65:class ModelConfig(BaseModel):
+frigate/detectors/detector_config.py:296:class BaseDetectorConfig(BaseModel):
+frigate/detectors/plugins/cpu_tfl.py:23:class CpuDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/zmq_ipc.py:18:class ZmqDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/zmq_ipc.py:44:class ZmqIpcDetector(DetectionApi):
+frigate/detectors/plugins/hailo.py:261:class HailoDetector(DetectionApi):
+frigate/detectors/plugins/hailo.py:471:class HailoDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/memryx.py:75:class ModelConfig(BaseModel):
+frigate/detectors/plugins/memryx.py:80:class MemryXDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/memryx.py:98:class MemryXDetector(DetectionApi):
+frigate/detectors/plugins/tensorrt.py:49:class TensorRTDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/tensorrt.py:85:class TensorRtDetector(DetectionApi):
+frigate/detectors/plugins/openvino.py:22:class OvDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/openvino.py:37:class OvDetector(DetectionApi):
+frigate/detectors/plugins/onnx.py:27:class ONNXDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/onnx.py:42:class ONNXDetector(DetectionApi):
+frigate/detectors/plugins/rknn.py:31:class RknnDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/axengine.py:42:class AxengineDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/axelera.py:793:class AxeleraDetector(DetectionApi):
+frigate/detectors/plugins/axelera.py:961:class AxeleraDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/teflon_tfl.py:20:class TeflonDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/synaptics.py:30:class SynapDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/synaptics.py:40:class SynapDetector(DetectionApi):
+frigate/detectors/plugins/edgetpu_tfl.py:22:class EdgeTpuDetectorConfig(BaseDetectorConfig):
+frigate/detectors/plugins/deepx.py:909:class DeepxDetectorConfig(BaseDetectorConfig):
+=== M24 HARDWARE STATS & PRESETS ===
+-rw-rw-rw- 1 codespace codespace  5682 Dec 11 11:42 frigate/config/camera/ffmpeg.py
+-rw-rw-rw- 1 codespace codespace 15744 Dec 11 11:42 frigate/stats/hardware.py
+-rw-rw-rw- 1 codespace codespace  3651 Dec 11 11:42 frigate/stats/intel_gpu_info.py
+21:FFMPEG_INPUT_ARGS_DEFAULT = "preset-rtsp-generic"
+23:RECORD_FFMPEG_OUTPUT_ARGS_DEFAULT = "preset-record-generic-audio-aac"
+55:        Falls back to the record arguments rather than to the stock preset so
+72:    hwaccel_args: str | list[str] = Field(
+75:        description="Hardware acceleration arguments for FFmpeg. Provider-specific presets are recommended.",
+144:    hwaccel_args: str | list[str] = Field(

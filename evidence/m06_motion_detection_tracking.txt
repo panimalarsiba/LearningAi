@@ -1,0 +1,89 @@
+=== MOTION MODULES ===
+total 32
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace   890 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace  6348 Dec 11 11:42 frigate_motion.py
+-rw-rw-rw-   1 codespace codespace 11263 Dec 11 11:42 improved_motion.py
+frigate/motion/frigate_motion.py:11:class FrigateMotionDetector(MotionDetector):
+frigate/motion/frigate_motion.py:12:    def __init__(
+frigate/motion/frigate_motion.py:44:    def is_calibrating(self) -> bool:
+frigate/motion/frigate_motion.py:47:    def detect(self, frame: np.ndarray) -> list:
+frigate/motion/__init__.py:8:class MotionDetector(ABC):
+frigate/motion/__init__.py:10:    def __init__(
+frigate/motion/__init__.py:22:    def detect(self, frame: ndarray) -> list:
+frigate/motion/__init__.py:27:    def is_calibrating(self) -> bool:
+frigate/motion/__init__.py:32:    def update_mask(self) -> None:
+frigate/motion/__init__.py:37:    def stop(self) -> None:
+frigate/motion/improved_motion.py:15:class ImprovedMotionDetector(MotionDetector):
+frigate/motion/improved_motion.py:16:    def __init__(
+frigate/motion/improved_motion.py:52:    def is_calibrating(self) -> bool:
+frigate/motion/improved_motion.py:55:    def detect(self, frame: np.ndarray) -> list[tuple[int, int, int, int]]:
+frigate/motion/improved_motion.py:261:    def update_mask(self) -> None:
+frigate/motion/improved_motion.py:275:    def stop(self) -> None:
+=== OBJECT DETECTION ===
+total 32
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace 17492 Dec 11 11:42 base.py
+-rw-rw-rw-   1 codespace codespace  3559 Dec 11 11:42 util.py
+frigate/object_detection/util.py:12:def create_detection_input_shm(
+frigate/object_detection/util.py:44:class RequestStore:
+frigate/object_detection/util.py:49:    def __init__(self) -> None:
+frigate/object_detection/util.py:54:    def __get_request_id(self) -> int:
+frigate/object_detection/util.py:62:    def put(self, tensor_input: ndarray) -> int:
+frigate/object_detection/util.py:67:    def get(self) -> tuple[int, ndarray] | None:
+frigate/object_detection/util.py:74:class ResponseStore:
+frigate/object_detection/util.py:81:    def __init__(self) -> None:
+frigate/object_detection/util.py:88:    def put(self, request_id: int, response: ndarray) -> None:
+frigate/object_detection/util.py:93:    def get(self, request_id: int, timeout: float | None = None) -> ndarray:
+frigate/object_detection/util.py:103:def tensor_transform(
+frigate/object_detection/base.py:35:class ObjectDetector(ABC):
+frigate/object_detection/base.py:37:    def detect(self, tensor_input: np.ndarray, threshold: float = 0.4) -> list:
+frigate/object_detection/base.py:41:class BaseLocalDetector(ObjectDetector):
+frigate/object_detection/base.py:42:    def __init__(
+frigate/object_detection/base.py:67:    def _transform_input(self, tensor_input: np.ndarray) -> np.ndarray:
+frigate/object_detection/base.py:83:    def detect(self, tensor_input: np.ndarray, threshold: float = 0.4) -> list:
+frigate/object_detection/base.py:101:class LocalObjectDetector(BaseLocalDetector):
+frigate/object_detection/base.py:102:    def detect_raw(self, tensor_input: np.ndarray) -> np.ndarray:
+frigate/object_detection/base.py:107:class AsyncLocalObjectDetector(BaseLocalDetector):
+frigate/object_detection/base.py:108:    def async_send_input(self, tensor_input: np.ndarray, connection_id: str) -> None:
+frigate/object_detection/base.py:112:    def async_receive_output(self) -> Any:
+frigate/object_detection/base.py:116:def map_input_frame(
+frigate/object_detection/base.py:133:class DetectorRunner(FrigateProcess):
+frigate/object_detection/base.py:134:    def __init__(
+=== TRACKING MODULES ===
+total 128
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace   419 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace  9855 Dec 11 11:42 centroid_tracker.py
+-rw-rw-rw-   1 codespace codespace 30412 Dec 11 11:42 norfair_tracker.py
+-rw-rw-rw-   1 codespace codespace 32553 Dec 11 11:42 object_processing.py
+-rw-rw-rw-   1 codespace codespace  9971 Dec 11 11:42 stationary_classifier.py
+-rw-rw-rw-   1 codespace codespace 25904 Dec 11 11:42 tracked_object.py
+frigate/track/tracked_object.py:42:class TrackedObject:
+frigate/track/tracked_object.py:43:    def __init__(
+frigate/track/tracked_object.py:91:    def _is_false_positive(self) -> bool:
+frigate/track/tracked_object.py:99:    def compute_score(self) -> float:
+frigate/track/tracked_object.py:103:    def update(
+frigate/track/tracked_object.py:389:    def to_dict(self) -> dict[str, Any]:
+frigate/track/tracked_object.py:441:    def is_active(self) -> bool:
+frigate/track/tracked_object.py:444:    def is_stationary(self) -> bool:
+frigate/track/tracked_object.py:448:    def get_thumbnail(self, ext: str) -> bytes | None:
+frigate/track/tracked_object.py:459:    def get_clean_webp(self) -> bytes | None:
+frigate/track/tracked_object.py:470:    def get_img_bytes(
+frigate/track/tracked_object.py:513:    def write_snapshot_to_disk(self) -> None:
+frigate/track/tracked_object.py:527:    def write_thumbnail_to_disk(self) -> None:
+frigate/track/tracked_object.py:547:def zone_filtered(obj: TrackedObject, object_config: dict[str, FilterConfig]) -> bool:
+frigate/track/tracked_object.py:578:class TrackedObjectAttribute:
+frigate/track/tracked_object.py:579:    def __init__(self, raw_data: tuple) -> None:
+frigate/track/tracked_object.py:587:    def get_tracking_data(self) -> dict[str, Any]:
+frigate/track/tracked_object.py:595:    def find_best_object(self, objects: list[dict[str, Any]]) -> str | None:
+frigate/track/centroid_tracker.py:14:class CentroidTracker(ObjectTracker):
+frigate/track/centroid_tracker.py:15:    def __init__(self, config: DetectConfig):
+frigate/track/centroid_tracker.py:23:    def register(self, obj: dict[str, Any]) -> None:
+frigate/track/centroid_tracker.py:43:    def deregister(self, id: str) -> None:
+frigate/track/centroid_tracker.py:49:    def update_position(self, id: str, box: tuple[int, int, int, int]) -> bool:
+frigate/track/centroid_tracker.py:92:    def is_expired(self, id: str) -> bool:
+frigate/track/centroid_tracker.py:112:    def update(self, id: str, new_obj: dict[str, Any]) -> None:

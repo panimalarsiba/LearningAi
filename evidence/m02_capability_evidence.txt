@@ -1,0 +1,67 @@
+=== COMMIT ===
+5cbfe3b
+=== VERSION ===
+frigate/util/env.py:31:# Empty image defaults, like ROCm's HSA_OVERRIDE_GFX_VERSION, don't count as set.
+frigate/util/env.py:187:    "HSA_OVERRIDE_GFX_VERSION": re.compile(r"[0-9.]+"),
+frigate/util/config.py:20:    DEFAULT_FFMPEG_VERSION,
+frigate/util/config.py:22:    INCLUDED_FFMPEG_VERSIONS,
+frigate/util/config.py:30:CURRENT_CONFIG_VERSION = "0.19-0"
+=== LICENSE ===
+The MIT License
+
+Copyright (c) 2026 Frigate, Inc. (Frigate™)
+
+=== DETECTORS ===
+__init__.py
+axelera.py
+axengine.py
+cpu_tfl.py
+deepx.py
+edgetpu_tfl.py
+hailo.py
+memryx.py
+onnx.py
+openvino.py
+rknn.py
+synaptics.py
+teflon_tfl.py
+tensorrt.py
+zmq_ipc.py
+=== COMMS ===
+base_communicator.py
+config_updater.py
+detections_updater.py
+dispatcher.py
+embeddings_updater.py
+event_metadata_updater.py
+events_updater.py
+inter_process.py
+mqtt.py
+object_detector_signaler.py
+recordings_updater.py
+review_updater.py
+runtime_state.py
+webpush.py
+ws.py
+zmq_proxy.py
+=== PORT 8971 ===
+48:| `8971` | Authenticated UI and API access without TLS. Reverse proxies should use this port.                                                                                         |
+371:    -p 8971:8971 \
+714:      - "8971:8971"
+=== WEB SRC ===
+App.tsx
+api
+assets
+components
+context
+env.ts
+hooks
+index.css
+lib
+login.tsx
+main.tsx
+pages
+types
+utils
+views
+vite-env.d.ts

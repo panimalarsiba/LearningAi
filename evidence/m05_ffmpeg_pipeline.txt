@@ -1,0 +1,73 @@
+=== FFMPEG PRESETS ===
+28:    def __get_valid_gpus(self) -> None:
+56:    def get_gpu_arg(self, preset: str, gpu: int) -> str:
+225:def parse_preset_hardware_acceleration_decode(
+245:def parse_preset_hardware_acceleration_scale(
+269:def parse_preset_hardware_acceleration_encode(
+436:def parse_preset_input(arg: Any, detect_fps: int) -> list[str] | None:
+546:def parse_preset_output_record(arg: Any, force_record_hvc1: bool) -> list[str] | None:
+=== FFMPEG CLASSES & METHODS ===
+49:def capture_frames(
+121:class RoleStatus:
+130:    def send(self, status: str, now: float) -> None:
+141:class CameraWatchdog(threading.Thread):
+142:    def __init__(
+229:    def _role_status(self, role: str) -> RoleStatus:
+234:    def _send_roles_offline(self, roles: list[CameraRoleEnum], now: float) -> None:
+248:    def _reset_segment_times(self) -> None:
+254:    def _grant_restart_grace(self, stream_types: list[str], now_utc: datetime) -> None:
+260:    def _stream_staleness(self, stream_type: str, now_utc: datetime) -> str | None:
+277:        def as_dt(timestamp: float) -> datetime:
+300:    def _no_frames_received(self, now: float, timeout: float = 20) -> bool:
+311:    def _recorded_streams(self, roles: list[Any]) -> list[str]:
+319:    def _check_config_updates(self) -> dict[str, list[str]]:
+323:    def _update_enabled_state(self) -> bool:
+328:    def reset_capture_thread(self, terminate: bool = True) -> None:
+370:    def run(self) -> None:
+650:    def start_ffmpeg_detect(self):
+671:    def start_all_ffmpeg(self):
+690:    def stop_all_ffmpeg(self):
+721:class CameraCaptureRunner(threading.Thread):
+722:    def __init__(
+749:    def run(self):
+765:class CameraCapture(FrigateProcess):
+766:    def __init__(
+=== HWACCEL / INPUT ARGS ===
+frigate/ffmpeg_presets.py:17:from frigate.util.services import vainfo_hwaccel
+frigate/ffmpeg_presets.py:49:            check = vainfo_hwaccel(device_name=device)
+frigate/ffmpeg_presets.py:89:    FFMPEG_HWACCEL_VAAPI: "-hwaccel_flags allow_profile_mismatch -hwaccel vaapi -hwaccel_device {3} -hwaccel_output_format vaapi",
+frigate/ffmpeg_presets.py:90:    "preset-intel-qsv-h264": f"-hwaccel qsv -qsv_device {{3}} -hwaccel_output_format qsv -c:v h264_qsv{' -bsf:v dump_extra' if LIBAVFORMAT_VERSION_MAJOR >= 61 else ''}",  # https://trac.ffmpeg.org/ticket/9766#comment:17
+frigate/ffmpeg_presets.py:91:    "preset-intel-qsv-h265": f"-load_plugin hevc_hw -hwaccel qsv -qsv_device {{3}} -hwaccel_output_format qsv{' -bsf:v dump_extra' if LIBAVFORMAT_VERSION_MAJOR >= 61 else ''}",  # https://trac.ffmpeg.org/ticket/9766#comment:17
+frigate/ffmpeg_presets.py:92:    FFMPEG_HWACCEL_NVIDIA: "-hwaccel_device {3} -hwaccel cuda -hwaccel_output_format cuda",
+frigate/ffmpeg_presets.py:95:    f"{FFMPEG_HWACCEL_RKMPP}-no-dump_extra": "-hwaccel rkmpp -hwaccel_output_format drm_prime",
+frigate/ffmpeg_presets.py:97:    FFMPEG_HWACCEL_VULKAN: "-hwaccel vulkan -init_hw_device vulkan=gpu:0 -filter_hw_device gpu -hwaccel_output_format vulkan",
+frigate/ffmpeg_presets.py:98:    FFMPEG_HWACCEL_AMF: "-hwaccel amf -init_hw_device amf=gpu:0 -filter_hw_device gpu -hwaccel_output_format amf",
+frigate/ffmpeg_presets.py:160:    # -vaapi_device is required in addition to -hwaccel_device: this is the only
+frigate/ffmpeg_presets.py:162:    # the decoder creates a device, so hwupload cannot see an -hwaccel_device one.
+frigate/ffmpeg_presets.py:164:    FFMPEG_HWACCEL_VAAPI: "{0} -hide_banner -vaapi_device {3} -hwaccel vaapi -hwaccel_output_format vaapi -hwaccel_device {3} {1} -c:v h264_vaapi -g 50 -bf 0 -profile:v high -level:v 4.1 -sei:v 0 -an -vf format=vaapi|nv12,hwupload {2}",
+frigate/ffmpeg_presets.py:196:    FFMPEG_HWACCEL_VAAPI: "{0} -hide_banner -hwaccel vaapi -hwaccel_output_format vaapi -hwaccel_device {3} {1} -c:v h264_vaapi {2}",
+frigate/ffmpeg_presets.py:199:    FFMPEG_HWACCEL_NVIDIA: "{0} -hide_banner -hwaccel cuda -hwaccel_output_format cuda -extra_hw_frames 8 {1} -c:v h264_nvenc {2}",
+frigate/ffmpeg_presets.py:200:    "preset-nvidia-h265": "{0} -hide_banner -hwaccel cuda -hwaccel_output_format cuda -extra_hw_frames 8 {1} -c:v hevc_nvenc {2}",
+=== CAMERA CONFIG ===
+__init__.py
+audio.py
+birdseye.py
+camera.py
+detect.py
+ffmpeg.py
+genai.py
+live.py
+mask.py
+motion.py
+mqtt.py
+notification.py
+objects.py
+onvif.py
+profile.py
+record.py
+review.py
+snapshots.py
+timestamp.py
+ui.py
+updater.py
+zone.py

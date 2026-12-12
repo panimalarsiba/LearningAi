@@ -1,0 +1,92 @@
+=== CONFIG MODULES ===
+total 180
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace   549 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace  4463 Dec 11 11:42 auth.py
+-rw-rw-rw-   1 codespace codespace   772 Dec 11 11:42 base.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 camera
+-rw-rw-rw-   1 codespace codespace   857 Dec 11 11:42 camera_group.py
+-rw-rw-rw-   1 codespace codespace 17072 Dec 11 11:42 classification.py
+-rw-rw-rw-   1 codespace codespace 65916 Dec 11 11:42 config.py
+-rw-rw-rw-   1 codespace codespace   379 Dec 11 11:42 database.py
+-rw-rw-rw-   1 codespace codespace  1911 Dec 11 11:42 holder.py
+-rw-rw-rw-   1 codespace codespace   918 Dec 11 11:42 logger.py
+-rw-rw-rw-   1 codespace codespace  3511 Dec 11 11:42 mqtt.py
+-rw-rw-rw-   1 codespace codespace  2144 Dec 11 11:42 network.py
+-rw-rw-rw-   1 codespace codespace   540 Dec 11 11:42 profile.py
+-rw-rw-rw-   1 codespace codespace 20391 Dec 11 11:42 profile_manager.py
+-rw-rw-rw-   1 codespace codespace  2536 Dec 11 11:42 proxy.py
+-rw-rw-rw-   1 codespace codespace  1911 Dec 11 11:42 telemetry.py
+-rw-rw-rw-   1 codespace codespace   299 Dec 11 11:42 tls.py
+-rw-rw-rw-   1 codespace codespace   973 Dec 11 11:42 ui.py
+frigate/config/profile.py:10:class ProfileDefinitionConfig(FrigateBaseModel):
+frigate/config/camera_group.py:8:class CameraGroupConfig(FrigateBaseModel):
+frigate/config/proxy.py:10:class HeaderMappingConfig(FrigateBaseModel):
+frigate/config/proxy.py:28:class ProxyConfig(FrigateBaseModel):
+frigate/config/database.py:10:class DatabaseConfig(FrigateBaseModel):
+frigate/config/tls.py:8:class TlsConfig(FrigateBaseModel):
+frigate/config/auth.py:10:class AuthConfig(FrigateBaseModel):
+frigate/config/ui.py:10:class TimeFormatEnum(str, Enum):
+frigate/config/ui.py:16:class UnitSystemEnum(str, Enum):
+frigate/config/ui.py:21:class UIConfig(FrigateBaseModel):
+frigate/config/camera/profile.py:22:class CameraProfileConfig(FrigateBaseModel):
+frigate/config/camera/audio.py:13:class AudioFilterConfig(FrigateBaseModel):
+frigate/config/camera/audio.py:23:class AudioConfig(FrigateBaseModel):
+frigate/config/camera/timestamp.py:21:class TimestampPositionEnum(str, Enum):
+frigate/config/camera/timestamp.py:28:class ColorConfig(FrigateBaseModel):
+frigate/config/camera/timestamp.py:52:class TimestampEffectEnum(str, Enum):
+frigate/config/camera/timestamp.py:57:class TimestampStyleConfig(FrigateBaseModel):
+frigate/config/camera/mask.py:12:class MotionMaskConfig(FrigateBaseModel):
+frigate/config/camera/mask.py:50:class ObjectMaskConfig(FrigateBaseModel):
+frigate/config/camera/zone.py:14:class ZoneConfig(BaseModel):
+frigate/config/camera/updater.py:11:class CameraConfigUpdateEnum(str, Enum):
+frigate/config/camera/updater.py:44:class CameraConfigUpdateTopic:
+frigate/config/camera/updater.py:53:class CameraConfigUpdatePublisher:
+frigate/config/camera/updater.py:64:class CameraConfigUpdateSubscriber:
+frigate/config/camera/camera.py:53:class CameraTypeEnum(str, Enum):
+=== AUTH & SECURITY ===
+frigate/api/auth.py:54:def require_admin_by_default():
+frigate/api/auth.py:128:    async def admin_checker(request: Request):
+frigate/api/auth.py:166:def _is_authenticated(request: Request) -> bool:
+frigate/api/auth.py:177:def allow_public():
+frigate/api/auth.py:188:    async def public_checker(request: Request):
+frigate/api/auth.py:194:def allow_any_authenticated():
+frigate/api/auth.py:211:    async def auth_checker(request: Request):
+frigate/api/auth.py:231:def first_time_login(request: Request):
+frigate/api/auth.py:247:class RateLimiter:
+frigate/api/auth.py:250:    def set_limit(self, limit: str):
+frigate/api/auth.py:253:    def get_limit(self) -> str:
+frigate/api/auth.py:270:class FailedLoginTracker:
+frigate/api/auth.py:273:    def __init__(self) -> None:
+frigate/api/auth.py:279:    def record(self, user: str, now: float, *, known: bool = False) -> None:
+frigate/api/auth.py:312:def get_remote_addr(request: Request):
+frigate/api/auth.py:363:def _cleanup_first_load_seen() -> None:
+frigate/api/auth.py:372:def get_jwt_secret() -> str:
+frigate/api/auth.py:429:def hash_password(password: str, salt=None, iterations=600000):
+frigate/api/auth.py:441:def verify_password(password, password_hash):
+frigate/api/auth.py:451:def validate_password_strength(password: str) -> tuple[bool, str | None]:
+frigate/api/auth.py:469:def create_encoded_jwt(user, role, expiration, secret):
+frigate/api/auth.py:477:def _user_session(user: User) -> tuple[str, int | None]:
+frigate/api/auth.py:484:def load_user_sessions() -> dict[str, tuple[str, int | None]]:
+frigate/api/auth.py:489:def refresh_user_session(request: Request, username: str) -> None:
+frigate/api/auth.py:498:def is_secure_request(request: Request) -> bool:
+=== DOCKER & RUNTIME FILES ===
+total 48
+drwxrwxrwx+ 12 codespace codespace 4096 Dec 11 11:42 .
+drwxrwxrwx+ 16 codespace codespace 4096 Dec 11 11:42 ..
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 deepx
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 hailo8l
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 main
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 memryx
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 migration
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 rockchip
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 rocm
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 rpi
+drwxrwxrwx+  2 codespace codespace 4096 Dec 11 11:42 synaptics
+drwxrwxrwx+  3 codespace codespace 4096 Dec 11 11:42 tensorrt
+-rw-rw-rw-   1 codespace codespace   117 Dec 11 11:42 .dockerignore
+-rw-rw-rw-   1 codespace codespace  1821 Dec 11 11:42 Makefile
+drwxrwxrwx+ 12 codespace codespace  4096 Dec 11 11:42 docker
+-rw-rw-rw-   1 codespace codespace  1566 Dec 11 11:42 docker-compose.yml
+-rw-rw-rw-   1 codespace codespace   204 Dec 11 11:42 pyproject.toml

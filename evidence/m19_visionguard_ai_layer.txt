@@ -1,0 +1,62 @@
+=== M19 NATIVE GENAI & EMBEDDINGS PACKAGES ===
+frigate/embeddings/:
+total 104
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace 12342 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace 26258 Dec 11 11:42 embeddings.py
+-rw-rw-rw-   1 codespace codespace  3068 Dec 11 11:42 genai_embedding.py
+-rw-rw-rw-   1 codespace codespace 36196 Dec 11 11:42 maintainer.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 onnx
+-rw-rw-rw-   1 codespace codespace  1582 Dec 11 11:42 types.py
+-rw-rw-rw-   1 codespace codespace  1547 Dec 11 11:42 util.py
+
+frigate/genai/:
+total 100
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace 22280 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace  5704 Dec 11 11:42 manager.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 plugins
+-rw-rw-rw-   1 codespace codespace 47308 Dec 11 11:42 prompts.py
+-rw-rw-rw-   1 codespace codespace  4331 Dec 11 11:42 utils.py
+=== M19 EVENT METADATA & EMBEDDINGS UPDATERS ===
+frigate/comms/embeddings_updater.py:17:class EmbeddingsRequestEnum(Enum):
+frigate/comms/embeddings_updater.py:39:class EmbeddingsResponder:
+frigate/comms/embeddings_updater.py:76:class EmbeddingsRequestor:
+frigate/comms/event_metadata_updater.py:12:class EventMetadataTypeEnum(str, Enum):
+frigate/comms/event_metadata_updater.py:23:class EventMetadataPublisher(Publisher):
+frigate/comms/event_metadata_updater.py:35:class EventMetadataSubscriber(Subscriber):
+frigate/api/chat.py:81:class ToolExecuteRequest(BaseModel):
+frigate/api/chat.py:88:class VLMMonitorRequest(BaseModel):
+=== M19 DOCS FOR GENAI & PLUS ===
+docs/docs/configuration/:
+total 600
+drwxrwxrwx+  5 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 10 codespace codespace  4096 Dec 11 11:42 ..
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 advanced
+-rw-rw-rw-   1 codespace codespace 21487 Dec 11 11:42 audio_detectors.md
+-rw-rw-rw-   1 codespace codespace 20150 Dec 11 11:42 authentication.md
+-rw-rw-rw-   1 codespace codespace 25164 Dec 11 11:42 autotracking.md
+-rw-rw-rw-   1 codespace codespace  1878 Dec 11 11:42 bird_classification.md
+-rw-rw-rw-   1 codespace codespace  7598 Dec 11 11:42 birdseye.md
+-rw-rw-rw-   1 codespace codespace 14012 Dec 11 11:42 camera_specific.md
+-rw-rw-rw-   1 codespace codespace 15423 Dec 11 11:42 cameras.md
+-rw-rw-rw-   1 codespace codespace 17064 Dec 11 11:42 config.md
+-rw-rw-rw-   1 codespace codespace  8373 Dec 11 11:42 config_overrides.md
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 custom_classification
+-rw-rw-rw-   1 codespace codespace 22718 Dec 11 11:42 face_recognition.md
+-rw-rw-rw-   1 codespace codespace 10607 Dec 11 11:42 ffmpeg_presets.md
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 genai
+-rw-rw-rw-   1 codespace codespace  4838 Dec 11 11:42 go2rtc.md
+-rw-rw-rw-   1 codespace codespace  2231 Dec 11 11:42 hardware_acceleration_enrichments.md
+-rw-rw-rw-   1 codespace codespace 22049 Dec 11 11:42 hardware_acceleration_video.md
+-rw-rw-rw-   1 codespace codespace 39388 Dec 11 11:42 license_plate_recognition.md
+-rw-rw-rw-   1 codespace codespace 43257 Dec 11 11:42 live.md
+-rw-rw-rw-   1 codespace codespace 14891 Dec 11 11:42 masks.md
+-rw-rw-rw-   1 codespace codespace  4675 Dec 11 11:42 metrics.md
+-rw-rw-rw-   1 codespace codespace 15885 Dec 11 11:42 motion_detection.md
+-rw-rw-rw-   1 codespace codespace 32291 Dec 11 11:42 non_root.md
+-rw-rw-rw-   1 codespace codespace 10140 Dec 11 11:42 notifications.md
+-rw-rw-rw-   1 codespace codespace 48213 Dec 11 11:42 object_detectors.md
+-rw-rw-rw-   1 codespace codespace  7693 Dec 11 11:42 object_filters.md

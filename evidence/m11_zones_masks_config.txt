@@ -1,0 +1,68 @@
+=== M11 CAMERA POLICY CONFIG MODULES ===
+total 152
+drwxrwxrwx+ 2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 3 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-  1 codespace codespace   608 Dec 11 11:42 __init__.py
+-rw-rw-rw-  1 codespace codespace  2239 Dec 11 11:42 audio.py
+-rw-rw-rw-  1 codespace codespace  4366 Dec 11 11:42 birdseye.py
+-rw-rw-rw-  1 codespace codespace 13821 Dec 11 11:42 camera.py
+-rw-rw-rw-  1 codespace codespace  4197 Dec 11 11:42 detect.py
+-rw-rw-rw-  1 codespace codespace  5682 Dec 11 11:42 ffmpeg.py
+-rw-rw-rw-  1 codespace codespace  3147 Dec 11 11:42 genai.py
+-rw-rw-rw-  1 codespace codespace  2607 Dec 11 11:42 live.py
+-rw-rw-rw-  1 codespace codespace  2981 Dec 11 11:42 mask.py
+-rw-rw-rw-  1 codespace codespace  3759 Dec 11 11:42 motion.py
+-rw-rw-rw-  1 codespace codespace  1366 Dec 11 11:42 mqtt.py
+-rw-rw-rw-  1 codespace codespace  1709 Dec 11 11:42 notification.py
+-rw-rw-rw-  1 codespace codespace  6830 Dec 11 11:42 objects.py
+-rw-rw-rw-  1 codespace codespace  4964 Dec 11 11:42 onvif.py
+-rw-rw-rw-  1 codespace codespace  1495 Dec 11 11:42 profile.py
+-rw-rw-rw-  1 codespace codespace  8404 Dec 11 11:42 record.py
+-rw-rw-rw-  1 codespace codespace  9453 Dec 11 11:42 review.py
+-rw-rw-rw-  1 codespace codespace  2031 Dec 11 11:42 snapshots.py
+-rw-rw-rw-  1 codespace codespace  2090 Dec 11 11:42 timestamp.py
+-rw-rw-rw-  1 codespace codespace   872 Dec 11 11:42 ui.py
+-rw-rw-rw-  1 codespace codespace  7004 Dec 11 11:42 updater.py
+-rw-rw-rw-  1 codespace codespace  7341 Dec 11 11:42 zone.py
+=== M11 ZONE & MASK CLASSES ===
+frigate/config/camera/zone.py:14:class ZoneConfig(BaseModel):
+frigate/config/camera/mask.py:12:class MotionMaskConfig(FrigateBaseModel):
+frigate/config/camera/mask.py:50:class ObjectMaskConfig(FrigateBaseModel):
+frigate/config/camera/snapshots.py:42:    required_zones: list[str] = Field(
+frigate/config/camera/objects.py:106:    required_zones: str | list[str] = Field(
+frigate/config/camera/objects.py:127:    @field_validator("required_zones", mode="before")
+frigate/config/camera/objects.py:129:    def validate_required_zones(cls, v):
+frigate/config/camera/mqtt.py:34:    required_zones: list[str] = Field(
+frigate/config/camera/review.py:57:    required_zones: str | list[str] = Field(
+frigate/config/camera/review.py:74:    @field_validator("required_zones", mode="before")
+frigate/config/camera/review.py:76:    def validate_required_zones(cls, v):
+frigate/config/camera/review.py:97:    required_zones: str | list[str] = Field(
+frigate/config/camera/review.py:114:    @field_validator("required_zones", mode="before")
+frigate/config/camera/review.py:116:    def validate_required_zones(cls, v):
+frigate/config/camera/onvif.py:47:    required_zones: list[str] = Field(
+=== M11 ZONE EVALUATION & EVENT ZONES ===
+frigate/track/tracked_object.py:68:        self.current_zones: list[str] = []
+frigate/track/tracked_object.py:69:        self.entered_zones: list[str] = []
+frigate/track/tracked_object.py:158:        # check zones
+frigate/track/tracked_object.py:159:        current_zones = []
+frigate/track/tracked_object.py:166:        for name, zone in self.camera_config.zones.items():
+frigate/track/tracked_object.py:167:            # skip disabled zones
+frigate/track/tracked_object.py:180:                if name in self.current_zones or not zone_filtered(self, zone.filters):
+frigate/track/tracked_object.py:197:                        # users can configure speed zones incorrectly, so sanitize speed_magnitude
+frigate/track/tracked_object.py:236:                    # Check zone entry conditions - for speed zones, require both inertia and speed
+frigate/track/tracked_object.py:239:                            continue  # Skip zone entry for speed zones until speed threshold met
+frigate/track/tracked_object.py:255:                            self.camera_config.zones[name].loitering_time
+frigate/track/tracked_object.py:257:                        ) and (detected or name in self.current_zones):
+frigate/track/tracked_object.py:258:                            current_zones.append(name)
+frigate/track/tracked_object.py:260:                            if name not in self.entered_zones:
+frigate/track/tracked_object.py:261:                                self.entered_zones.append(name)
+frigate/track/tracked_object.py:277:            if zone.distances and name not in current_zones:
+frigate/track/tracked_object.py:305:            # if the zones changed, signal an update
+frigate/track/tracked_object.py:306:            if set(self.current_zones) != set(current_zones):
+frigate/track/tracked_object.py:361:        self.current_zones = current_zones
+frigate/track/tracked_object.py:368:            current_zones=current_zones,
+frigate/track/tracked_object.py:419:            "current_zones": self.current_zones.copy(),
+frigate/track/tracked_object.py:420:            "entered_zones": self.entered_zones.copy(),
+frigate/track/object_processing.py:97:                CameraConfigUpdateEnum.zones,
+frigate/track/object_processing.py:285:        # if there are required zones and there is no overlap
+frigate/track/object_processing.py:286:        required_zones = snapshot_config.required_zones
