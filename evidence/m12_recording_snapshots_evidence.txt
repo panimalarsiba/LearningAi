@@ -1,0 +1,53 @@
+=== M12 RECORD & STORAGE MODULES ===
+-rw-rw-rw-  1 codespace codespace 14930 Dec 11 11:42 frigate/storage.py
+
+frigate/record/:
+total 144
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace 20678 Dec 11 11:42 cleanup.py
+-rw-rw-rw-   1 codespace codespace 61015 Dec 11 11:42 export.py
+-rw-rw-rw-   1 codespace codespace 45215 Dec 11 11:42 maintainer.py
+-rw-rw-rw-   1 codespace codespace  1538 Dec 11 11:42 record.py
+=== M12 RETENTION & PRE/POST CAPTURE CONFIG ===
+frigate/config/camera/record.py:29:        description="Days to retain recordings.",
+frigate/config/camera/record.py:44:        description="Number of days to retain recordings of detection events.",
+frigate/config/camera/record.py:54:    pre_capture: int = Field(
+frigate/config/camera/record.py:61:    post_capture: int = Field(
+frigate/config/camera/record.py:67:    retain: ReviewRetainConfig = Field(
+frigate/config/camera/record.py:123:        description="Number of days to retain sub stream recordings regardless of tracked objects or motion.",
+frigate/config/camera/record.py:128:        description="Number of days to retain sub stream recordings triggered by motion.",
+frigate/config/camera/record.py:157:        description="Number of days to retain recordings regardless of tracked objects or motion. Set to 0 if you only want to retain recordings of alerts and detections.",
+frigate/config/camera/record.py:162:        description="Number of days to retain recordings triggered by motion regardless of tracked objects. Set to 0 if you only want to retain recordings of alerts and detections.",
+frigate/config/camera/record.py:210:            return max(self.alerts.retain.days, self.sub.alerts.days)
+frigate/config/camera/record.py:211:        return self.alerts.retain.days
+frigate/config/camera/record.py:217:            return max(self.detections.retain.days, self.sub.detections.days)
+frigate/config/camera/record.py:218:        return self.detections.retain.days
+frigate/config/camera/record.py:221:    def event_pre_capture(self) -> int:
+frigate/config/camera/record.py:223:            self.alerts.pre_capture,
+frigate/config/camera/record.py:224:            self.detections.pre_capture,
+frigate/config/camera/record.py:228:    def event_post_capture(self) -> int:
+frigate/config/camera/record.py:231:            self.alerts.post_capture,
+frigate/config/camera/record.py:232:            self.detections.post_capture,
+frigate/config/camera/record.py:235:    def get_review_pre_capture(self, severity: SeverityEnum) -> int:
+frigate/config/camera/record.py:237:            return self.alerts.pre_capture
+frigate/config/camera/record.py:239:            return self.detections.pre_capture
+frigate/config/camera/record.py:241:    def get_review_post_capture(self, severity: SeverityEnum) -> int:
+frigate/config/camera/record.py:243:            return self.alerts.post_capture
+frigate/config/camera/record.py:245:            return self.detections.post_capture
+frigate/config/camera/snapshots.py:12:        description="Default number of days to retain snapshots.",
+frigate/config/camera/snapshots.py:52:    retain: RetainConfig = Field(
+=== M12 EXPORT & MEDIA PATHS ===
+frigate/models.py:90:class ExportCase(Model):
+frigate/models.py:98:class Export(Model):
+frigate/const.py:9:CLIPS_DIR = f"{BASE_DIR}/clips"
+frigate/const.py:12:FACE_DIR = f"{CLIPS_DIR}/faces"
+frigate/const.py:13:THUMB_DIR = f"{CLIPS_DIR}/thumbs"
+frigate/const.py:14:RECORD_DIR = f"{BASE_DIR}/recordings"
+frigate/const.py:15:TRIGGER_DIR = f"{CLIPS_DIR}/triggers"
+frigate/const.py:19:REPLAY_DIR = os.path.join(CLIPS_DIR, "replay")
+frigate/api/export.py:63:from frigate.const import CLIPS_DIR, EXPORT_DIR
+frigate/api/export.py:146:    existing_image = sanitize_contained_path(image_path, CLIPS_DIR)
+frigate/api/export.py:148:    # CLIPS_DIR is shared by every camera, so the caller must also be allowed
+frigate/api/export.py:151:        f"/clips/{quote(os.path.relpath(existing_image, CLIPS_DIR))}",

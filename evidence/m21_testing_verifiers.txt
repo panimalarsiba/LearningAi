@@ -1,0 +1,218 @@
+=== M21 FRIGATE TEST SUITE LAYOUT ===
+total 1776
+drwxrwxrwx+  3 codespace codespace 12288 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace   429 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace  8532 Dec 11 11:42 __main__.py
+-rw-rw-rw-   1 codespace codespace  1097 Dec 11 11:42 analytics_helpers.py
+-rw-rw-rw-   1 codespace codespace   476 Dec 11 11:42 const.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 http_api
+-rw-rw-rw-   1 codespace codespace  5756 Dec 11 11:42 test_analytics_collectors_cameras.py
+-rw-rw-rw-   1 codespace codespace  3164 Dec 11 11:42 test_analytics_collectors_detection.py
+-rw-rw-rw-   1 codespace codespace  5182 Dec 11 11:42 test_analytics_collectors_features.py
+-rw-rw-rw-   1 codespace codespace  2378 Dec 11 11:42 test_analytics_collectors_health.py
+-rw-rw-rw-   1 codespace codespace  8607 Dec 11 11:42 test_analytics_collectors_system.py
+-rw-rw-rw-   1 codespace codespace  4881 Dec 11 11:42 test_analytics_report.py
+-rw-rw-rw-   1 codespace codespace 11889 Dec 11 11:42 test_analytics_reporter.py
+-rw-rw-rw-   1 codespace codespace  4776 Dec 11 11:42 test_analytics_schema.py
+-rw-rw-rw-   1 codespace codespace  1979 Dec 11 11:42 test_analytics_state.py
+-rw-rw-rw-   1 codespace codespace  2247 Dec 11 11:42 test_analytics_transport.py
+-rw-rw-rw-   1 codespace codespace  2383 Dec 11 11:42 test_audio.py
+-rw-rw-rw-   1 codespace codespace  4923 Dec 11 11:42 test_audio_spawn.py
+-rw-rw-rw-   1 codespace codespace 10277 Dec 11 11:42 test_audio_transcription_genai.py
+-rw-rw-rw-   1 codespace codespace 10403 Dec 11 11:42 test_audio_transcription_live_buffer.py
+-rw-rw-rw-   1 codespace codespace  6432 Dec 11 11:42 test_audio_util.py
+-rwxrwxrwx   1 codespace codespace 21082 Dec 11 11:42 test_axelera_detector.py
+-rw-rw-rw-   1 codespace codespace   877 Dec 11 11:42 test_bandwidth_stats.py
+-rw-rw-rw-   1 codespace codespace 26434 Dec 11 11:42 test_birdseye.py
+-rw-rw-rw-   1 codespace codespace  2928 Dec 11 11:42 test_builtin.py
+-rw-rw-rw-   1 codespace codespace  5479 Dec 11 11:42 test_camera_config_updater.py
+-rw-rw-rw-   1 codespace codespace 11137 Dec 11 11:42 test_camera_lifecycle.py
+-rw-rw-rw-   1 codespace codespace  3244 Dec 11 11:42 test_camera_maintainer.py
+-rw-rw-rw-   1 codespace codespace  6594 Dec 11 11:42 test_camera_pw.py
+-rw-rw-rw-   1 codespace codespace 12207 Dec 11 11:42 test_camera_watchdog.py
+-rw-rw-rw-   1 codespace codespace 11049 Dec 11 11:42 test_chat_find_similar_objects.py
+-rw-rw-rw-   1 codespace codespace  4004 Dec 11 11:42 test_chat_stop_camera_watch.py
+-rw-rw-rw-   1 codespace codespace 17929 Dec 11 11:42 test_chat_tool_approval.py
+-rw-rw-rw-   1 codespace codespace  3989 Dec 11 11:42 test_classification_enabled.py
+-rw-rw-rw-   1 codespace codespace  1514 Dec 11 11:42 test_classification_examples.py
+-rw-rw-rw-   1 codespace codespace  6740 Dec 11 11:42 test_classification_input_parity.py
+-rw-rw-rw-   1 codespace codespace  5077 Dec 11 11:42 test_classification_metrics.py
+-rw-rw-rw-   1 codespace codespace  5839 Dec 11 11:42 test_clip_download.py
+-rw-rw-rw-   1 codespace codespace  6241 Dec 11 11:42 test_comms_thread_safety.py
+-rw-rw-rw-   1 codespace codespace 88966 Dec 11 11:42 test_config.py
+-rw-rw-rw-   1 codespace codespace 12706 Dec 11 11:42 test_config_migration.py
+-rw-rw-rw-   1 codespace codespace  4050 Dec 11 11:42 test_config_util.py
+-rw-rw-rw-   1 codespace codespace  2123 Dec 11 11:42 test_copy_yuv_to_position.py
+-rw-rw-rw-   1 codespace codespace 13681 Dec 11 11:42 test_debug_replay.py
+-rw-rw-rw-   1 codespace codespace 17861 Dec 11 11:42 test_debug_replay_job.py
+-rw-rw-rw-   1 codespace codespace 37868 Dec 11 11:42 test_deepx.py
+-rw-rw-rw-   1 codespace codespace  7525 Dec 11 11:42 test_deferred_processor.py
+-rw-rw-rw-   1 codespace codespace  4450 Dec 11 11:42 test_detection_runners.py
+-rw-rw-rw-   1 codespace codespace  2481 Dec 11 11:42 test_detections_updater.py
+-rw-rw-rw-   1 codespace codespace  3454 Dec 11 11:42 test_detector_device.py
+-rw-rw-rw-   1 codespace codespace 10734 Dec 11 11:42 test_detector_hardware.py
+-rw-rw-rw-   1 codespace codespace  2630 Dec 11 11:42 test_detector_restart.py
+-rw-rw-rw-   1 codespace codespace  2690 Dec 11 11:42 test_detector_stats.py
+-rw-rw-rw-   1 codespace codespace  2165 Dec 11 11:42 test_dispatcher_recordings_insert.py
+-rw-rw-rw-   1 codespace codespace 22731 Dec 11 11:42 test_dispatcher_runtime_state.py
+-rw-rw-rw-   1 codespace codespace  2166 Dec 11 11:42 test_dst_transitions.py
+-rw-rw-rw-   1 codespace codespace 30191 Dec 11 11:42 test_env.py
+-rw-rw-rw-   1 codespace codespace  4624 Dec 11 11:42 test_event_cleanup.py
+-rw-rw-rw-   1 codespace codespace  2912 Dec 11 11:42 test_event_cleanup_snapshots.py
+-rw-rw-rw-   1 codespace codespace  4226 Dec 11 11:42 test_event_cleanup_sub.py
+-rw-rw-rw-   1 codespace codespace  1171 Dec 11 11:42 test_events_should_update_db.py
+-rw-rw-rw-   1 codespace codespace 31000 Dec 11 11:42 test_export.py
+-rw-rw-rw-   1 codespace codespace 24281 Dec 11 11:42 test_export_progress.py
+-rw-rw-rw-   1 codespace codespace  7920 Dec 11 11:42 test_face_detector.py
+-rw-rw-rw-   1 codespace codespace   990 Dec 11 11:42 test_facenet_device.py
+-rw-rw-rw-   1 codespace codespace  9915 Dec 11 11:42 test_ffmpeg_path_resolution.py
+-rw-rw-rw-   1 codespace codespace  6245 Dec 11 11:42 test_ffmpeg_presets.py
+-rw-rw-rw-   1 codespace codespace  3668 Dec 11 11:42 test_ffmpeg_progress.py
+-rw-rw-rw-   1 codespace codespace  4532 Dec 11 11:42 test_file.py
+-rw-rw-rw-   1 codespace codespace  9906 Dec 11 11:42 test_genai_processor_sync.py
+-rw-rw-rw-   1 codespace codespace  7324 Dec 11 11:42 test_genai_prompts.py
+-rw-rw-rw-   1 codespace codespace 58738 Dec 11 11:42 test_genai_providers.py
+-rw-rw-rw-   1 codespace codespace  1403 Dec 11 11:42 test_get_histogram.py
+-rw-rw-rw-   1 codespace codespace  4052 Dec 11 11:42 test_go2rtc_exec_config.py
+-rw-rw-rw-   1 codespace codespace  2661 Dec 11 11:42 test_go2rtc_pid_stats.py
+-rw-rw-rw-   1 codespace codespace 10487 Dec 11 11:42 test_go2rtc_stream_auth.py
+-rw-rw-rw-   1 codespace codespace 14950 Dec 11 11:42 test_gpu_stats.py
+-rw-rw-rw-   1 codespace codespace 15723 Dec 11 11:42 test_hardware_stats.py
+-rw-rw-rw-   1 codespace codespace  9818 Dec 11 11:42 test_hwaccel_recommendation.py
+-rw-rw-rw-   1 codespace codespace  2586 Dec 11 11:42 test_ipc_handler_errors.py
+-rw-rw-rw-   1 codespace codespace  5125 Dec 11 11:42 test_keyframe_analysis.py
+-rw-rw-rw-   1 codespace codespace 15502 Dec 11 11:42 test_live_streams.py
+-rw-rw-rw-   1 codespace codespace   578 Dec 11 11:42 test_log.py
+-rw-rw-rw-   1 codespace codespace 19462 Dec 11 11:42 test_maintainer.py
+-rw-rw-rw-   1 codespace codespace  2346 Dec 11 11:42 test_mask_coordinates.py
+-rw-rw-rw-   1 codespace codespace 19621 Dec 11 11:42 test_media_auth.py
+-rw-rw-rw-   1 codespace codespace  2222 Dec 11 11:42 test_media_sync.py
+-rw-rw-rw-   1 codespace codespace  6605 Dec 11 11:42 test_model_downloader.py
+-rw-rw-rw-   1 codespace codespace  4503 Dec 11 11:42 test_motion_detector.py
+-rw-rw-rw-   1 codespace codespace  2112 Dec 11 11:42 test_motion_search_batch.py
+-rw-rw-rw-   1 codespace codespace  7613 Dec 11 11:42 test_motion_search_decode.py
+-rw-rw-rw-   1 codespace codespace  3662 Dec 11 11:42 test_motion_search_spatial.py
+-rw-rw-rw-   1 codespace codespace 35198 Dec 11 11:42 test_mqtt_lifecycle.py
+-rw-rw-rw-   1 codespace codespace  6987 Dec 11 11:42 test_mqtt_network_loop.py
+-rw-rw-rw-   1 codespace codespace   879 Dec 11 11:42 test_mqtt_tls.py
+-rw-rw-rw-   1 codespace codespace  4382 Dec 11 11:42 test_network_config.py
+-rw-rw-rw-   1 codespace codespace  3522 Dec 11 11:42 test_norfair_distance.py
+-rw-rw-rw-   1 codespace codespace  2400 Dec 11 11:42 test_norfair_tracker_deregister.py
+-rw-rw-rw-   1 codespace codespace  5475 Dec 11 11:42 test_norfair_tracker_modes.py
+-rw-rw-rw-   1 codespace codespace  2959 Dec 11 11:42 test_notice_facade.py
+-rw-rw-rw-   1 codespace codespace 20952 Dec 11 11:42 test_notice_registry.py
+-rw-rw-rw-   1 codespace codespace  2329 Dec 11 11:42 test_obects.py
+-rw-rw-rw-   1 codespace codespace  8073 Dec 11 11:42 test_object_detector.py
+-rw-rw-rw-   1 codespace codespace  2379 Dec 11 11:42 test_object_names.py
+-rw-rw-rw-   1 codespace codespace  4992 Dec 11 11:42 test_onvif_probe.py
+-rw-rw-rw-   1 codespace codespace  2557 Dec 11 11:42 test_output_ws_auth.py
+-rw-rw-rw-   1 codespace codespace  5235 Dec 11 11:42 test_ownership.py
+-rw-rw-rw-   1 codespace codespace 15827 Dec 11 11:42 test_plus.py
+-rw-rw-rw-   1 codespace codespace  9206 Dec 11 11:42 test_post_processing.py
+-rw-rw-rw-   1 codespace codespace  3450 Dec 11 11:42 test_preview_loader.py
+-rw-rw-rw-   1 codespace codespace  2437 Dec 11 11:42 test_process.py
+-rw-rw-rw-   1 codespace codespace 46050 Dec 11 11:42 test_profiles.py
+-rw-rw-rw-   1 codespace codespace 13039 Dec 11 11:42 test_proxy_auth.py
+-rw-rw-rw-   1 codespace codespace 11618 Dec 11 11:42 test_ptz_autotrack.py
+-rw-rw-rw-   1 codespace codespace 13320 Dec 11 11:42 test_ptz_onvif.py
+-rw-rw-rw-   1 codespace codespace  5252 Dec 11 11:42 test_record_cleanup_reviews.py
+-rw-rw-rw-   1 codespace codespace 12018 Dec 11 11:42 test_record_cleanup_sub.py
+-rw-rw-rw-   1 codespace codespace  1439 Dec 11 11:42 test_record_retention.py
+-rw-rw-rw-   1 codespace codespace 31524 Dec 11 11:42 test_record_sub_maintainer.py
+-rw-rw-rw-   1 codespace codespace 22222 Dec 11 11:42 test_recording_coverage.py
+-rw-rw-rw-   1 codespace codespace   708 Dec 11 11:42 test_reduce_boxes.py
+-rw-rw-rw-   1 codespace codespace  1789 Dec 11 11:42 test_restart_frigate.py
+-rw-rw-rw-   1 codespace codespace 16626 Dec 11 11:42 test_review_annotations.py
+-rw-rw-rw-   1 codespace codespace  9247 Dec 11 11:42 test_review_classification_state.py
+-rw-rw-rw-   1 codespace codespace 35861 Dec 11 11:42 test_review_flow.py
+-rw-rw-rw-   1 codespace codespace  3528 Dec 11 11:42 test_review_manual_event_severity.py
+-rw-rw-rw-   1 codespace codespace  9288 Dec 11 11:42 test_review_severity.py
+-rw-rw-rw-   1 codespace codespace  4740 Dec 11 11:42 test_review_sub_label_sync.py
+-rw-rw-rw-   1 codespace codespace  3832 Dec 11 11:42 test_rockchip_stats.py
+-rw-rw-rw-   1 codespace codespace 21773 Dec 11 11:42 test_runner_devices.py
+-rw-rw-rw-   1 codespace codespace 20500 Dec 11 11:42 test_runtime_deps.py
+-rw-rw-rw-   1 codespace codespace  3611 Dec 11 11:42 test_runtime_device_fold.py
+-rw-rw-rw-   1 codespace codespace  5965 Dec 11 11:42 test_runtime_state.py
+-rw-rw-rw-   1 codespace codespace 18898 Dec 11 11:42 test_shared_memory_frame_manager.py
+-rw-rw-rw-   1 codespace codespace  2186 Dec 11 11:42 test_shm_notice.py
+-rw-rw-rw-   1 codespace codespace 11168 Dec 11 11:42 test_skipped_detections.py
+-rw-rw-rw-   1 codespace codespace  6961 Dec 11 11:42 test_sqlitevecq_embeddings.py
+-rw-rw-rw-   1 codespace codespace  2172 Dec 11 11:42 test_sqlitevecq_regexp.py
+-rw-rw-rw-   1 codespace codespace  1474 Dec 11 11:42 test_stationary_classifier.py
+-rw-rw-rw-   1 codespace codespace  5301 Dec 11 11:42 test_stats_emitter_version.py
+-rw-rw-rw-   1 codespace codespace 22747 Dec 11 11:42 test_storage.py
+-rw-rw-rw-   1 codespace codespace  7778 Dec 11 11:42 test_tflite_detection_model.py
+-rw-rw-rw-   1 codespace codespace  2220 Dec 11 11:42 test_timeline.py
+-rw-rw-rw-   1 codespace codespace  3425 Dec 11 11:42 test_tracked_object_zones.py
+-rw-rw-rw-   1 codespace codespace   619 Dec 11 11:42 test_tz.py
+-rw-rw-rw-   1 codespace codespace  7541 Dec 11 11:42 test_update_yaml.py
+-rw-rw-rw-   1 codespace codespace  2497 Dec 11 11:42 test_util_image.py
+-rw-rw-rw-   1 codespace codespace  7164 Dec 11 11:42 test_util_path.py
+-rw-rw-rw-   1 codespace codespace 12176 Dec 11 11:42 test_video.py
+-rw-rw-rw-   1 codespace codespace  2288 Dec 11 11:42 test_wall_clock_step.py
+-rw-rw-rw-   1 codespace codespace  1377 Dec 11 11:42 test_watchdog_notices.py
+-rw-rw-rw-   1 codespace codespace  1102 Dec 11 11:42 test_webpush_camera_monitoring.py
+-rw-rw-rw-   1 codespace codespace  1984 Dec 11 11:42 test_webpush_cleanup.py
+-rw-rw-rw-   1 codespace codespace  7876 Dec 11 11:42 test_webpush_registration.py
+-rw-rw-rw-   1 codespace codespace  1142 Dec 11 11:42 test_webpush_send_guard.py
+-rw-rw-rw-   1 codespace codespace  2283 Dec 11 11:42 test_webpush_suspend.py
+-rw-rw-rw-   1 codespace codespace  1382 Dec 11 11:42 test_webpush_trigger.py
+-rw-rw-rw-   1 codespace codespace  9622 Dec 11 11:42 test_ws_auth.py
+-rw-rw-rw-   1 codespace codespace  4515 Dec 11 11:42 test_ws_origin.py
+-rw-rw-rw-   1 codespace codespace 32951 Dec 11 11:42 test_ws_outbound_filter.py
+-rw-rw-rw-   1 codespace codespace  4181 Dec 11 11:42 test_ws_send_queue.py
+-rw-rw-rw-   1 codespace codespace  1571 Dec 11 11:42 test_yuv_region_2_rgb.py
+-rw-rw-rw-   1 codespace codespace  3529 Dec 11 11:42 test_zmq_input_transform_offload.py
+-rw-rw-rw-   1 codespace codespace  2005 Dec 11 11:42 test_zone_coordinates.py
+=== M21 HTTP API & EVENT/TRACK TESTS ===
+total 508
+drwxrwxrwx+ 2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 3 codespace codespace 12288 Dec 11 11:42 ..
+-rw-rw-rw-  1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-  1 codespace codespace 10066 Dec 11 11:42 base_http_test.py
+-rw-rw-rw-  1 codespace codespace  5702 Dec 11 11:42 test_debug_replay_api.py
+-rw-rw-rw-  1 codespace codespace  1841 Dec 11 11:42 test_http_analytics.py
+-rw-rw-rw-  1 codespace codespace 23252 Dec 11 11:42 test_http_app.py
+-rw-rw-rw-  1 codespace codespace  1685 Dec 11 11:42 test_http_audio_labels.py
+-rw-rw-rw-  1 codespace codespace  6021 Dec 11 11:42 test_http_auth.py
+-rw-rw-rw-  1 codespace codespace 11179 Dec 11 11:42 test_http_auth_internal_port.py
+-rw-rw-rw-  1 codespace codespace 12302 Dec 11 11:42 test_http_auth_jwt_role.py
+-rw-rw-rw-  1 codespace codespace  4769 Dec 11 11:42 test_http_camera.py
+-rw-rw-rw-  1 codespace codespace 25622 Dec 11 11:42 test_http_camera_access.py
+-rw-rw-rw-  1 codespace codespace  2888 Dec 11 11:42 test_http_classification_traversal.py
+-rw-rw-rw-  1 codespace codespace 17182 Dec 11 11:42 test_http_config_go2rtc_streams.py
+-rw-rw-rw-  1 codespace codespace 37828 Dec 11 11:42 test_http_config_set.py
+-rw-rw-rw-  1 codespace codespace  6069 Dec 11 11:42 test_http_config_set_live.py
+-rw-rw-rw-  1 codespace codespace  7738 Dec 11 11:42 test_http_config_set_zones.py
+-rw-rw-rw-  1 codespace codespace 22811 Dec 11 11:42 test_http_event.py
+-rw-rw-rw-  1 codespace codespace 61945 Dec 11 11:42 test_http_export.py
+-rw-rw-rw-  1 codespace codespace  1926 Dec 11 11:42 test_http_ffprobe.py
+-rw-rw-rw-  1 codespace codespace  2309 Dec 11 11:42 test_http_go2rtc_bitrate.py
+-rw-rw-rw-  1 codespace codespace  2633 Dec 11 11:42 test_http_go2rtc_proxy_auth.py
+-rw-rw-rw-  1 codespace codespace  2258 Dec 11 11:42 test_http_keyframe_analysis.py
+-rw-rw-rw-  1 codespace codespace  4556 Dec 11 11:42 test_http_latest_frame.py
+-rw-rw-rw-  1 codespace codespace 87409 Dec 11 11:42 test_http_media.py
+-rw-rw-rw-  1 codespace codespace  5630 Dec 11 11:42 test_http_motion_search.py
+-rw-rw-rw-  1 codespace codespace  7114 Dec 11 11:42 test_http_notices.py
+-rw-rw-rw-  1 codespace codespace  2148 Dec 11 11:42 test_http_notifications.py
+48:    def test_get_event_list_no_events(self):
+53:    def test_get_event_list_no_match_event_id(self):
+60:    def test_get_event_list_match_event_id(self):
+68:    def test_get_event_list_match_length(self):
+80:    def test_get_event_list_no_match_max_length(self):
+89:    def test_get_event_list_no_match_min_length(self):
+98:    def test_get_event_list_limit(self):
+120:    def test_get_event_list_no_match_has_clip(self):
+129:    def test_get_event_list_has_clip(self):
+137:    def test_get_event_list_sort_score(self):
+153:    def test_get_event_list_sort_start_time(self):
+171:    def test_get_event_list_offset_pages_score_sort(self):
+194:    def test_get_event_list_match_multilingual_attribute(self):
+211:    def test_events_search_match_multilingual_attribute(self):
+245:    def test_events_search_offset_pages_score_sort(self):
+279:    def test_events_search_offset_pages_orders_ties_by_id(self):
+313:    def test_event_list_rejects_negative_offset(self):
+324:    def test_similarity_search_hides_unauthorized_anchor_event(self):
+343:    def test_get_good_event(self):
+354:    def test_get_bad_event(self):

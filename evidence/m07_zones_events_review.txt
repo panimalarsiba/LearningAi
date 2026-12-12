@@ -1,0 +1,83 @@
+=== ZONES & MASKS CONFIG ===
+frigate/config/camera/zone.py:14:class ZoneConfig(BaseModel):
+frigate/config/camera/mask.py:12:class MotionMaskConfig(FrigateBaseModel):
+frigate/config/camera/mask.py:50:class ObjectMaskConfig(FrigateBaseModel):
+=== EVENTS SUBSYSTEM ===
+total 68
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace 21600 Dec 11 11:42 audio.py
+-rw-rw-rw-   1 codespace codespace 13708 Dec 11 11:42 cleanup.py
+-rw-rw-rw-   1 codespace codespace 13774 Dec 11 11:42 maintainer.py
+-rw-rw-rw-   1 codespace codespace   340 Dec 11 11:42 types.py
+frigate/events/audio.py:56:def get_ffmpeg_command(ffmpeg: CameraFfmpegConfig) -> list[str]:
+frigate/events/audio.py:84:class AudioProcessor(FrigateProcess):
+frigate/events/audio.py:87:    def __init__(
+frigate/events/audio.py:102:    def spawn_if_needed(self, camera: CameraConfig) -> None:
+frigate/events/audio.py:131:    def __stop_audio_thread(self, camera: str) -> None:
+frigate/events/audio.py:143:    def run(self) -> None:
+frigate/events/audio.py:222:class AudioEventMaintainer(threading.Thread):
+frigate/events/audio.py:223:    def __init__(
+frigate/events/audio.py:300:    def detect_audio(self, audio: np.ndarray) -> None:
+frigate/events/audio.py:365:    def calculate_audio_levels(self, audio_as_float: np.ndarray) -> tuple[float, float]:
+frigate/events/audio.py:381:    def start_or_restart_ffmpeg(self) -> None:
+frigate/events/audio.py:391:    def read_audio(self) -> None:
+frigate/events/audio.py:392:        def log_and_restart() -> None:
+frigate/events/audio.py:423:    def stop(self) -> None:
+frigate/events/audio.py:427:    def run(self) -> None:
+frigate/events/audio.py:494:class AudioTfl:
+frigate/events/audio.py:495:    def __init__(
+frigate/events/audio.py:517:    def update_labelmap(self, labelmap: dict[int, str]) -> None:
+frigate/events/audio.py:521:    def _detect_raw(self, tensor_input: np.ndarray) -> np.ndarray:
+frigate/events/audio.py:549:    def detect(
+=== REVIEW SUBSYSTEM ===
+frigate/review/review.py:14:class ReviewProcess(FrigateProcess):
+frigate/review/review.py:15:    def __init__(self, config: FrigateConfig, stop_event: MpEvent) -> None:
+frigate/review/review.py:24:    def run(self) -> None:
+frigate/review/severity.py:9:def get_review_severity(
+frigate/review/maintainer.py:53:class PendingReviewSegment:
+frigate/review/maintainer.py:54:    def __init__(
+frigate/review/maintainer.py:94:    def add_object(self, obj: dict[str, Any], attributes: list[str]) -> None:
+frigate/review/maintainer.py:108:    def add_manual_detection(self, info: dict[str, Any]) -> None:
+frigate/review/maintainer.py:116:    def update_frame(
+frigate/review/maintainer.py:159:    def save_full_frame(self, camera_config: CameraConfig, frame: np.ndarray) -> None:
+frigate/review/maintainer.py:174:    def get_data(self, ended: bool) -> dict:
+frigate/review/maintainer.py:208:class ActiveObjects:
+frigate/review/maintainer.py:209:    def __init__(
+frigate/review/maintainer.py:241:    def has_active_objects(self) -> bool:
+frigate/review/maintainer.py:247:    def has_activity_category(self, severity: SeverityEnum) -> bool:
+frigate/review/maintainer.py:262:    def get_all_objects(self) -> list[dict[str, Any]]:
+frigate/review/maintainer.py:268:class ReviewSegmentMaintainer(threading.Thread):
+frigate/review/maintainer.py:271:    def __init__(self, config: FrigateConfig, stop_event: MpEvent):
+frigate/review/maintainer.py:307:    def _publish_segment_start(
+frigate/review/maintainer.py:329:    def _publish_segment_update(
+=== RECORD & STORAGE SUBSYSTEM ===
+total 144
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace 20678 Dec 11 11:42 cleanup.py
+-rw-rw-rw-   1 codespace codespace 61015 Dec 11 11:42 export.py
+-rw-rw-rw-   1 codespace codespace 45215 Dec 11 11:42 maintainer.py
+-rw-rw-rw-   1 codespace codespace  1538 Dec 11 11:42 record.py
+frigate/record/export.py:72:class StreamRun:
+frigate/record/export.py:85:    def duration(self) -> float:
+frigate/record/export.py:90:class _ChapterWindow:
+frigate/record/export.py:102:def _lead_in(recording: Any) -> float:
+frigate/record/export.py:183:def _base_flag(token: str) -> str:
+frigate/record/export.py:191:def _validate_filtergraph(value: str) -> tuple[bool, str]:
+frigate/record/export.py:216:def validate_ffmpeg_args(args: str) -> tuple[bool, str]:
+frigate/record/export.py:264:def normalize_ffmpeg_args(args: str | None) -> str | None:
+frigate/record/export.py:276:class PlaybackSourceEnum(str, Enum):
+frigate/record/export.py:281:class ExportStreamEnum(str, Enum):
+frigate/record/export.py:298:def export_video_path(name: str, export_id: str) -> str:
+frigate/record/export.py:311:class RecordingExporter(threading.Thread):
+frigate/record/export.py:314:    def __init__(
+frigate/record/export.py:354:    def _emit_progress(self, step: str, percent: float) -> None:
+frigate/record/export.py:363:    def _expected_output_duration_seconds(self) -> float:
+frigate/record/export.py:398:    def pinned_stream(self) -> str | None:
+frigate/record/export.py:402:    def _resolve_coverage(self) -> tuple[list[list[Any]], set[str], bool]:
+frigate/record/export.py:425:    def _audio_is_uniform(self, summary: dict[str, dict[str, Any]]) -> bool:
+frigate/record/export.py:449:    def _merged_spans(self) -> list[list[Any]]:
+frigate/record/export.py:452:    def _prepare_stream_runs(self) -> bool:

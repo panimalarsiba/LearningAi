@@ -1,0 +1,106 @@
+=== M26 TOP-LEVEL ENTRYPOINTS & PACKAGES ===
+total 288
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 16 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace  5293 Dec 11 11:42 __main__.py
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 analytics
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 api
+-rw-rw-rw-   1 codespace codespace 31125 Dec 11 11:42 app.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 camera
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 comms
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 config
+-rw-rw-rw-   1 codespace codespace  5781 Dec 11 11:42 const.py
+drwxrwxrwx+  5 codespace codespace  4096 Dec 11 11:42 data_processing
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 db
+-rw-rw-rw-   1 codespace codespace 14815 Dec 11 11:42 debug_replay.py
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 detectors
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 embeddings
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 events
+-rw-rw-rw-   1 codespace codespace 18439 Dec 11 11:42 ffmpeg_presets.py
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 genai
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 images
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 jobs
+-rw-rw-rw-   1 codespace codespace 11605 Dec 11 11:42 log.py
+-rw-rw-rw-   1 codespace codespace  7367 Dec 11 11:42 models.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 motion
+-rw-rw-rw-   1 codespace codespace  1393 Dec 11 11:42 mypy.ini
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 notices
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 object_detection
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 output
+-rw-rw-rw-   1 codespace codespace 16768 Dec 11 11:42 plus.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 ptz
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 record
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 review
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 service_manager
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 stats
+-rw-rw-rw-   1 codespace codespace 14930 Dec 11 11:42 storage.py
+drwxrwxrwx+  3 codespace codespace 12288 Dec 11 11:42 test
+-rw-rw-rw-   1 codespace codespace  8822 Dec 11 11:42 timeline.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 track
+-rw-rw-rw-   1 codespace codespace  1200 Dec 11 11:42 types.py
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 util
+drwxrwxrwx+  2 codespace codespace  4096 Dec 11 11:42 video
+-rw-rw-rw-   1 codespace codespace  4571 Dec 11 11:42 watchdog.py
+frigate/__main__.py:17:def main() -> None:
+frigate/app.py:105:class FrigateApp:
+=== M26 EVIDENCE ARTIFACT INVENTORY ===
+total 208K
+-rw-rw-rw- 1 codespace codespace  495 Dec 11 12:16 m01_memo.md
+-rw-rw-rw- 1 codespace codespace   72 Dec 11 12:08 m01_probe_360p.txt
+-rw-rw-rw- 1 codespace codespace   73 Dec 11 12:08 m01_probe_720p.txt
+-rw-rw-rw- 1 codespace codespace 1.4K Dec 11 12:25 m02_capability_evidence.txt
+-rw-rw-rw- 1 codespace codespace 1.6K Dec 11 12:35 m02_frigate_in_fact.md
+-rw-rw-rw- 1 codespace codespace 1.7K Dec 11 12:45 m03_requirement_matrix.md
+-rw-rw-rw- 1 codespace codespace 2.0K Dec 11 12:55 m04_worker_map.txt
+-rw-rw-rw- 1 codespace codespace 4.3K Dec 11 15:41 m05_ffmpeg_pipeline.txt
+-rw-rw-rw- 1 codespace codespace 1.1K Dec 11 16:03 m05_notes.md
+-rw-rw-rw- 1 codespace codespace 6.3K Dec 11 16:06 m06_motion_detection_tracking.txt
+-rw-rw-rw- 1 codespace codespace 5.6K Dec 11 16:13 m07_zones_events_review.txt
+-rw-rw-rw- 1 codespace codespace 7.3K Dec 11 16:53 m08_api_db_comms_ui.txt
+-rw-rw-rw- 1 codespace codespace 1.1K Dec 11 17:34 m08_notes.md
+-rw-rw-rw- 1 codespace codespace 5.8K Dec 11 17:41 m09_config_auth_runtime.txt
+-rw-rw-rw- 1 codespace codespace 1.3K Dec 12 04:21 m09_notes.md
+-rw-rw-rw- 1 codespace codespace 1.4K Dec 11 17:48 m10_audit_summary.md
+-rw-rw-rw- 1 codespace codespace 5.1K Dec 12 04:47 m11_zones_masks_config.txt
+-rw-rw-rw- 1 codespace codespace 4.1K Dec 12 04:51 m12_recording_snapshots_evidence.txt
+-rw-rw-rw- 1 codespace codespace 4.3K Dec 12 04:55 m13_database_lifecycle.txt
+-rw-rw-rw- 1 codespace codespace 6.9K Dec 12 05:05 m14_api_ws_streaming.txt
+-rw-rw-rw- 1 codespace codespace 4.4K Dec 12 05:17 m15_mqtt_external_integrations.txt
+-rw-rw-rw- 1 codespace codespace 4.4K Dec 12 05:25 m16_frontend_web_ui.txt
+-rw-rw-rw- 1 codespace codespace 4.1K Dec 12 05:33 m17_notification_automation.txt
+-rw-rw-rw- 1 codespace codespace 6.9K Dec 12 05:41 m18_plugin_extension_arch.txt
+-rw-rw-rw- 1 codespace codespace 3.7K Dec 12 05:55 m19_visionguard_ai_layer.txt
+-rw-rw-rw- 1 codespace codespace 4.2K Dec 12 06:02 m20_local_dev_deployment_lab.txt
+-rw-rw-rw- 1 codespace codespace  16K Dec 12 06:09 m21_testing_verifiers.txt
+-rw-rw-rw- 1 codespace codespace 5.1K Dec 12 06:14 m22_logging_observability.txt
+-rw-rw-rw- 1 codespace codespace 4.9K Dec 12 06:30 m23_security_privacy_licensing.txt
+-rw-rw-rw- 1 codespace codespace 3.1K Dec 12 06:39 m24_hardware_sizing_performance.txt
+-rw-rw-rw- 1 codespace codespace 4.6K Dec 12 06:49 m25_ha_recovery_operations.txt
+-rw-rw-rw- 1 codespace codespace 2.8K Dec 12 06:53 m26_capstone_architecture_synthesis.txt
+     5 /workspaces/LearningAi/evidence/m01_probe_360p.txt
+     5 /workspaces/LearningAi/evidence/m01_probe_720p.txt
+    67 /workspaces/LearningAi/evidence/m02_capability_evidence.txt
+    37 /workspaces/LearningAi/evidence/m04_worker_map.txt
+    73 /workspaces/LearningAi/evidence/m05_ffmpeg_pipeline.txt
+    89 /workspaces/LearningAi/evidence/m06_motion_detection_tracking.txt
+    83 /workspaces/LearningAi/evidence/m07_zones_events_review.txt
+   131 /workspaces/LearningAi/evidence/m08_api_db_comms_ui.txt
+    92 /workspaces/LearningAi/evidence/m09_config_auth_runtime.txt
+    68 /workspaces/LearningAi/evidence/m11_zones_masks_config.txt
+    53 /workspaces/LearningAi/evidence/m12_recording_snapshots_evidence.txt
+    70 /workspaces/LearningAi/evidence/m13_database_lifecycle.txt
+    90 /workspaces/LearningAi/evidence/m14_api_ws_streaming.txt
+    65 /workspaces/LearningAi/evidence/m15_mqtt_external_integrations.txt
+    87 /workspaces/LearningAi/evidence/m16_frontend_web_ui.txt
+    82 /workspaces/LearningAi/evidence/m17_notification_automation.txt
+   179 /workspaces/LearningAi/evidence/m18_plugin_extension_arch.txt
+    62 /workspaces/LearningAi/evidence/m19_visionguard_ai_layer.txt
+    76 /workspaces/LearningAi/evidence/m20_local_dev_deployment_lab.txt
+   218 /workspaces/LearningAi/evidence/m21_testing_verifiers.txt
+   117 /workspaces/LearningAi/evidence/m22_logging_observability.txt
+    75 /workspaces/LearningAi/evidence/m23_security_privacy_licensing.txt
+    39 /workspaces/LearningAi/evidence/m24_hardware_sizing_performance.txt
+    53 /workspaces/LearningAi/evidence/m25_ha_recovery_operations.txt
+   104 /workspaces/LearningAi/evidence/m26_capstone_architecture_synthesis.txt
+  2020 total

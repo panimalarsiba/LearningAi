@@ -1,0 +1,90 @@
+=== M14 API MODULES & APP WIRING ===
+total 640
+drwxrwxrwx+  3 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 28 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-   1 codespace codespace     0 Dec 11 11:42 __init__.py
+-rw-rw-rw-   1 codespace codespace   778 Dec 11 11:42 analytics.py
+-rw-rw-rw-   1 codespace codespace 67765 Dec 11 11:42 app.py
+-rw-rw-rw-   1 codespace codespace 53881 Dec 11 11:42 auth.py
+-rw-rw-rw-   1 codespace codespace 57800 Dec 11 11:42 camera.py
+-rw-rw-rw-   1 codespace codespace 72964 Dec 11 11:42 chat.py
+-rw-rw-rw-   1 codespace codespace  4791 Dec 11 11:42 chat_util.py
+-rw-rw-rw-   1 codespace codespace 46094 Dec 11 11:42 classification.py
+-rw-rw-rw-   1 codespace codespace  2390 Dec 11 11:42 config_util.py
+-rw-rw-rw-   1 codespace codespace  9536 Dec 11 11:42 debug_replay.py
+drwxrwxrwx+  5 codespace codespace  4096 Dec 11 11:42 defs
+-rw-rw-rw-   1 codespace codespace 75180 Dec 11 11:42 event.py
+-rw-rw-rw-   1 codespace codespace 41661 Dec 11 11:42 export.py
+-rw-rw-rw-   1 codespace codespace  7266 Dec 11 11:42 fastapi_app.py
+-rw-rw-rw-   1 codespace codespace  1817 Dec 11 11:42 hardware.py
+-rw-rw-rw-   1 codespace codespace 67312 Dec 11 11:42 media.py
+-rw-rw-rw-   1 codespace codespace 11986 Dec 11 11:42 media_auth.py
+-rw-rw-rw-   1 codespace codespace 10320 Dec 11 11:42 motion_search.py
+-rw-rw-rw-   1 codespace codespace  3453 Dec 11 11:42 notices.py
+-rw-rw-rw-   1 codespace codespace  4077 Dec 11 11:42 notification.py
+-rw-rw-rw-   1 codespace codespace   883 Dec 11 11:42 plus_util.py
+-rw-rw-rw-   1 codespace codespace  6775 Dec 11 11:42 preview.py
+-rw-rw-rw-   1 codespace codespace 19690 Dec 11 11:42 record.py
+-rw-rw-rw-   1 codespace codespace 28899 Dec 11 11:42 review.py
+frigate/api/app.py:17:from fastapi import APIRouter, Body, Path, Request, Response
+frigate/api/app.py:99:router = APIRouter(tags=[Tags.app])
+frigate/api/fastapi_app.py:6:from fastapi import Depends, FastAPI, Request
+frigate/api/fastapi_app.py:69:def create_fastapi_app(
+frigate/api/fastapi_app.py:87:    async def lifespan(app: FastAPI):
+frigate/api/fastapi_app.py:88:        logger.info("FastAPI started")
+frigate/api/fastapi_app.py:96:    logger.info("Starting FastAPI app")
+frigate/api/fastapi_app.py:97:    app = FastAPI(
+=== M14 WS & MEDIA AUTH ===
+-rw-rw-rw- 1 codespace codespace 67312 Dec 11 11:42 frigate/api/media.py
+-rw-rw-rw- 1 codespace codespace 11986 Dec 11 11:42 frigate/api/media_auth.py
+-rw-rw-rw- 1 codespace codespace 24496 Dec 11 11:42 frigate/comms/ws.py
+47:def split_request_uri(request_uri: str) -> tuple[str, str]:
+58:def normalize_request_path(path: str) -> str:
+77:def extract_path(original_url: str | None) -> str | None:
+106:def resolve_media_uri(
+133:def _resolve_recording(
+148:def _resolve_clip(
+201:def _longest_prefix_camera(
+212:def _camera_from_clip_filename(
+224:def _camera_from_thumb_filename(
+235:def _resolve_export(
+248:def _export_camera(
+261:def check_camera_access(role: str, camera: str, frigate_config: FrigateConfig) -> bool:
+279:def is_role_restricted(role: str, frigate_config: FrigateConfig) -> bool:
+286:def deny_response_for_media_uri(
+=== M14 NGINX SECURITY & AUTH HEADERS ===
+total 48
+drwxrwxrwx+ 2 codespace codespace  4096 Dec 11 11:42 .
+drwxrwxrwx+ 4 codespace codespace  4096 Dec 11 11:42 ..
+-rw-rw-rw-  1 codespace codespace  2064 Dec 11 11:42 auth_location.conf
+-rw-rw-rw-  1 codespace codespace  1137 Dec 11 11:42 auth_request.conf
+-rw-rw-rw-  1 codespace codespace    66 Dec 11 11:42 go2rtc_upstream.conf
+-rw-rw-rw-  1 codespace codespace 13618 Dec 11 11:42 nginx.conf
+-rw-rw-rw-  1 codespace codespace   911 Dec 11 11:42 proxy.conf
+-rw-rw-rw-  1 codespace codespace  1416 Dec 11 11:42 proxy_trusted_headers.conf
+-rw-rw-rw-  1 codespace codespace   323 Dec 11 11:42 security_headers.conf
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:2:proxy_set_header X-Proxy-Secret $http_x_proxy_secret;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:13:proxy_set_header Remote-User $http_remote_user;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:14:proxy_set_header Remote-Groups $http_remote_groups;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:15:proxy_set_header Remote-Email $http_remote_email;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:16:proxy_set_header Remote-Name $http_remote_name;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:17:proxy_set_header X-Forwarded-User $http_x_forwarded_user;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:18:proxy_set_header X-Forwarded-Groups $http_x_forwarded_groups;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:19:proxy_set_header X-Forwarded-Email $http_x_forwarded_email;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:20:proxy_set_header X-Forwarded-Preferred-Username $http_x_forwarded_preferred_username;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:21:proxy_set_header X-Auth-Request-User $http_x_auth_request_user;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:22:proxy_set_header X-Auth-Request-Groups $http_x_auth_request_groups;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:23:proxy_set_header X-Auth-Request-Email $http_x_auth_request_email;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:24:proxy_set_header X-Auth-Request-Preferred-Username $http_x_auth_request_preferred_username;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:25:proxy_set_header X-authentik-username $http_x_authentik_username;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:26:proxy_set_header X-authentik-groups $http_x_authentik_groups;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:27:proxy_set_header X-authentik-email $http_x_authentik_email;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:28:proxy_set_header X-authentik-name $http_x_authentik_name;
+docker/main/rootfs/usr/local/nginx/conf/proxy_trusted_headers.conf:29:proxy_set_header X-authentik-uid $http_x_authentik_uid;
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:12:    # Note: This is important to ensure that upgrade requests for secure
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:16:    proxy_set_header X-Original-Method $request_method;
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:17:    proxy_set_header X-Original-URL $request_uri;
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:20:    proxy_set_header X-Go2rtc-Stream-Proxy $go2rtc_stream_proxy;
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:21:    proxy_set_header X-Server-Port $server_port;
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:22:    proxy_set_header X-Forwarded-Proto $scheme;
+docker/main/rootfs/usr/local/nginx/conf/auth_location.conf:24:    proxy_set_header Origin $http_origin;

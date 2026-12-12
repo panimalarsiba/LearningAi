@@ -1,0 +1,75 @@
+=== M23 AUTH & SECURITY MODULES ===
+-rw-rw-rw- 1 codespace codespace 53881 Dec 11 11:42 frigate/api/auth.py
+-rw-rw-rw- 1 codespace codespace  4463 Dec 11 11:42 frigate/config/auth.py
+frigate/test/http_api/test_http_auth_jwt_role.py:16:from frigate.const import JWT_SECRET_ENV_VAR
+frigate/test/http_api/test_http_auth_jwt_role.py:23:@patch.dict(os.environ, {JWT_SECRET_ENV_VAR: "test-secret"})
+frigate/test/http_api/test_http_auth.py:14:from frigate.const import JWT_SECRET_ENV_VAR
+frigate/test/http_api/test_http_auth.py:19:@patch.dict(os.environ, {JWT_SECRET_ENV_VAR: "test-secret"})
+frigate/test/http_api/test_http_auth.py:55:@patch.dict(os.environ, {JWT_SECRET_ENV_VAR: "test-secret"})
+frigate/test/http_api/test_http_auth_internal_port.py:16:from frigate.const import JWT_SECRET_ENV_VAR
+frigate/test/http_api/test_http_auth_internal_port.py:21:@patch.dict(os.environ, {JWT_SECRET_ENV_VAR: "test-secret"})
+frigate/test/http_api/test_http_config_set.py:588:    @patch.dict("frigate.util.env._CONTAINER_ENV", {"FRIGATE_RTSP_PASSWORD": "s3cret"})
+frigate/test/http_api/test_http_config_set.py:590:        "frigate.util.env.FRIGATE_ENV_VARS", {"FRIGATE_RTSP_PASSWORD": "s3cret"}
+frigate/test/http_api/test_http_config_set.py:594:        path = "rtsp://admin:{FRIGATE_RTSP_PASSWORD}@10.0.0.1:554/live"
+frigate/const.py:199:JWT_SECRET_ENV_VAR = "FRIGATE_JWT_SECRET"
+frigate/const.py:200:PASSWORD_HASH_ALGORITHM = "pbkdf2_sha256"
+frigate/api/auth.py:39:from frigate.const import CONFIG_DIR, JWT_SECRET_ENV_VAR, PASSWORD_HASH_ALGORITHM
+frigate/api/auth.py:375:    if JWT_SECRET_ENV_VAR in os.environ:
+frigate/api/auth.py:377:            f"Using jwt secret from {JWT_SECRET_ENV_VAR} environment variable."
+frigate/api/auth.py:379:        jwt_secret = os.environ.get(JWT_SECRET_ENV_VAR)
+frigate/api/auth.py:381:    elif os.path.isfile(os.path.join("/run/secrets", JWT_SECRET_ENV_VAR)):
+frigate/api/auth.py:382:        logger.debug(f"Using jwt secret from {JWT_SECRET_ENV_VAR} docker secret file.")
+frigate/api/auth.py:384:            Path(os.path.join("/run/secrets", JWT_SECRET_ENV_VAR)).read_text().strip()
+frigate/api/auth.py:438:    return "{}${}${}${}".format(PASSWORD_HASH_ALGORITHM, iterations, salt, b64_hash)
+frigate/api/auth.py:446:    assert algorithm == PASSWORD_HASH_ALGORITHM
+docs/src/components/DockerComposeGenerator/generator/index.ts:115:      `      FRIGATE_RTSP_PASSWORD: "${rtspPassword}" # RTSP password — change to your own`
+docs/src/components/DockerComposeGenerator/components/OtherOptions.tsx:114:            <CodeInline>{"{FRIGATE_RTSP_PASSWORD}"}</CodeInline>{" "}
+docs/docs/troubleshooting/faqs.md:128:  -e FRIGATE_RTSP_PASSWORD='password' \
+docs/docs/configuration/advanced/reference.md:976:        - path: rtsp://viewer:{FRIGATE_RTSP_PASSWORD}@10.0.10.10:554/cam/realmonitor?channel=1&subtype=2
+=== M23 NGINX SECURITY HEADERS ===
+# Deliberately no X-Frame-Options or CSP frame-ancestors: HA's Webpage card and
+# iframe panels frame Frigate cross-origin, and either would break them
+# silently. Bind-mount this file to add your own.
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+=== M23 LICENSE, TRADEMARK & AI POLICY ===
+==> LICENSE <==
+The MIT License
+
+Copyright (c) 2026 Frigate, Inc. (Frigate™)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+==> TRADEMARK.md <==
+# Trademark Policy
+
+**Last Updated:** November 2025
+
+This document outlines the policy regarding the use of the trademarks associated with the Frigate NVR project.
+
+## 1. Our Trademarks
+
+The following terms and visual assets are trademarks (the "Marks") of **Frigate, Inc.**:
+
+
+==> AI_POLICY.md <==
+# Frigate AI Policy
+
+## TL;DR
+
+- **Use AI tools if they help you.** We do too. This is about what you post, not which tools you use to write it.
+- **A person has to read it and send it.** Don't wire a bot or an agent up to post on your behalf.
+- **Write your posts yourself.** Your own words, the template filled in, and you answering maintainers rather than your assistant.
+- **Don't paste an AI's guess at the cause as though it were a diagnosis.** Tell us what you actually observed.
+- **Read your code before you submit it.** Disclose that AI was used, and be ready to explain every line.
+- **If we misjudge something you wrote, just say so.** We'll take you at your word.
+
+==> CONTRIBUTING.md <==
+# Contributing to Frigate
+
+Thank you for your interest in contributing to Frigate. This document covers the expectations and guidelines for contributions. Please read it before submitting a pull request.
