@@ -1,3 +1,6 @@
 __pycache__/
-*.deb
 *.pyc
+*.deb
+
+# Run output from the setup script
+setup.log

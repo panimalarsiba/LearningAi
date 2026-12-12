@@ -118,6 +118,23 @@ services:
       - ALL
 YAML
 
+# --- Check: can this user talk to Docker? ----------------------------------
+# The docker group is only read at login. After "usermod -aG docker", the
+# change works after a log out and log in. Without this check the next steps
+# print long, confusing "permission denied" errors.
+if ! docker info >/dev/null 2>&1; then
+  echo
+  echo "STOP: this user cannot use Docker yet."
+  echo "The files are written in $FRIGATE_DIR."
+  if id -nG "$USER" | grep -qw docker; then
+    echo "Your user is in the docker group, but this login session does not use it."
+    echo "Fix: log out and log in again, then run this script again."
+  else
+    echo "Fix: run  sudo usermod -aG docker $USER  then log out and log in again."
+  fi
+  exit 1
+fi
+
 # --- Step 12: validate and start -------------------------------------------
 # The Frigate image is about 1 GB. The first start takes a while.
 cd "$FRIGATE_DIR"
