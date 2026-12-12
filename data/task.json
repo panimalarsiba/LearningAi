@@ -1,0 +1,18 @@
+{
+  "customer_id": "demo_customer",
+  "order_id": "18472",
+  "item_id": "LI-02",
+  "requested_size": "M",
+  "status": "completed",
+  "completed_steps": [],
+  "waiting_for": null,
+  "customer_confirmed": true,
+  "request_id": "req_1710000000_mock",
+  "exchange_id": "EX-9FD5FD96",
+  "ticket_id": "TKT-103EF72B",
+  "eligible": true,
+  "inventory_available": true,
+  "order_verified": false,
+  "tool_calls": 6,
+  "max_tool_calls": 12
+}

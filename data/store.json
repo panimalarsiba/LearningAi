@@ -1,0 +1,53 @@
+{
+  "orders": {
+    "18472": {
+      "order_id": "18472",
+      "customer_id": "demo_customer",
+      "item": {
+        "line_item_id": "LI-02",
+        "product_id": "SHIRT-01",
+        "name": "Classic Cotton Shirt",
+        "size": "S",
+        "exchange_eligible": true
+      }
+    },
+    "99999": {
+      "order_id": "99999",
+      "customer_id": "someone_else",
+      "item": {
+        "line_item_id": "OTHER",
+        "product_id": "SHIRT-01",
+        "name": "Classic Cotton Shirt",
+        "size": "S",
+        "exchange_eligible": true
+      }
+    }
+  },
+  "inventory": {
+    "SHIRT-01": {
+      "S": 7,
+      "M": 11,
+      "L": 3
+    }
+  },
+  "exchanges_by_request_id": {
+    "req_1710000000_mock": {
+      "exchange_id": "EX-9FD5FD96",
+      "request_id": "req_1710000000_mock",
+      "order_id": "18472",
+      "item_id": "LI-02",
+      "product_id": "SHIRT-01",
+      "new_size": "M",
+      "status": "initiated"
+    }
+  },
+  "tickets": {
+    "TKT-103EF72B": {
+      "ticket_id": "TKT-103EF72B",
+      "order_id": "18472",
+      "customer_id": "demo_customer",
+      "reason": "Order 99999 does not belong to customer demo_customer (customer ownership mismatch).",
+      "status": "open"
+    }
+  }
+}
