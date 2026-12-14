@@ -1,0 +1,5 @@
+Lab 12 second run (Dec 14): lab_cam continuous.days 2 -> 0, restart
+before: 52 mp4 files, 97M
+after 45s: 42 files, 39M
+later: 49 files (new recordings grow while cleanup deletes old ones; net drop with growth = cleanup active)
+Conclusion: retention cleanup deletes expired segments inside the observation window. PASS on retest.

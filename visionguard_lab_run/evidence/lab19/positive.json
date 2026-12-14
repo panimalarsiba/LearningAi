@@ -1,0 +1,20 @@
+[
+ {
+  "id": "a1",
+  "camera": "dock",
+  "label": "person",
+  "start_time": 100
+ },
+ {
+  "id": "b1",
+  "camera": "fence",
+  "label": "person",
+  "start_time": 110
+ },
+ {
+  "id": "a2",
+  "camera": "dock",
+  "label": "dog",
+  "start_time": 112
+ }
+]

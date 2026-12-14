@@ -1,0 +1,74 @@
+[
+ {
+  "id": "evt-0",
+  "camera": "dock",
+  "label": "person",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 64800
+ },
+ {
+  "id": "evt-1",
+  "camera": "dock",
+  "label": "person",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 64810
+ },
+ {
+  "id": "evt-2",
+  "camera": "dock",
+  "label": "person",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 64820
+ },
+ {
+  "id": "evt-3",
+  "camera": "dock",
+  "label": "person",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 64830
+ },
+ {
+  "id": "evt-4",
+  "camera": "dock",
+  "label": "person",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 64840
+ },
+ {
+  "id": "day-1",
+  "camera": "dock",
+  "label": "person",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 43200
+ },
+ {
+  "id": "dog-1",
+  "camera": "dock",
+  "label": "dog",
+  "zones": [
+   "dock_person"
+  ],
+  "start_time": 68400
+ },
+ {
+  "id": "park-1",
+  "camera": "parking",
+  "label": "person",
+  "zones": [
+   "lot"
+  ],
+  "start_time": 68400
+ }
+]

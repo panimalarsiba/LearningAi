@@ -1,0 +1,8 @@
+[STREAM]
+codec_name=hevc
+width=1280
+height=720
+avg_frame_rate=25/1
+bit_rate=53217
+[/STREAM]
+exit=0 file=test_720p_h265.mp4

@@ -1,0 +1,16 @@
+== LAB03 requirement matrix
+42:    required_zones: list[str] = Field(
+54:    pre_capture: int = Field(
+61:    post_capture: int = Field(
+221:    def event_pre_capture(self) -> int:
+__init__.py
+maintainer.py
+review.py
+severity.py
+types.py
+-- dock_loitering anchor (expect none = proposal)
+rc=0
+-- corrected anchors (0.19.0)
+430:def verify_required_zones_exist(camera_config: CameraConfig) -> None:
+431:    for det_zone in camera_config.review.detections.required_zones:
+437:    for det_zone in camera_config.review.alerts.required_zones:

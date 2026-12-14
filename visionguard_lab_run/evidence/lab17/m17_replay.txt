@@ -1,0 +1,46 @@
+-- lab17 rerun 2026-12-13T17:51:41Z
+{
+  "sent": [
+    [
+      "evt-0",
+      "c35c2f74-c492-538d-aea6-713774d2b95a"
+    ]
+  ],
+  "suppressed": [
+    [
+      "evt-1",
+      "cooldown: dock+dock_person+person"
+    ],
+    [
+      "evt-2",
+      "cooldown: dock+dock_person+person"
+    ],
+    [
+      "evt-3",
+      "cooldown: dock+dock_person+person"
+    ],
+    [
+      "evt-4",
+      "cooldown: dock+dock_person+person"
+    ],
+    [
+      "day-1",
+      "rule: schedule"
+    ],
+    [
+      "dog-1",
+      "rule: camera/label"
+    ],
+    [
+      "park-1",
+      "rule: camera/label"
+    ]
+  ],
+  "audit_rows": 1,
+  "stored": [
+    [
+      "c35c2f74-c492-538d-aea6-713774d2b95a",
+      "dock+dock_person+person"
+    ]
+  ]
+}

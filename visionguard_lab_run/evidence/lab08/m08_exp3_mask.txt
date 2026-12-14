@@ -1,0 +1,12 @@
+== LAB08 experiment 3: motion mask over right half (dict form, 0.18.4)
+{
+ "window_s": 60,
+ "new_events": 8,
+ "by_camera_zone": {
+  "('lab_cam', ('dock_person',))": 5,
+  "('lab_cam', ('fence_line',))": 2,
+  "('lab_cam', ('dock_person', 'fence_line'))": 1
+ }
+}
+masked-right-half: samples=[6.9, 6.9, 6.9, 6.9, 4.6, 4.6, 4.6, 4.6, 5.8, 5.8] avg_detection_fps=5.76
+no-mask: samples=[14.8, 14.8, 14.8, 14.8, 14.8, 14.8, 5.3, 5.3, 5.3, 5.3] avg_detection_fps=11.00

@@ -1,0 +1,38 @@
+# Environment probe for runtime labs (Sat Dec 12 10:54:08 AM UTC 2026)
+## docker
+bash: line 3: docker: command not found
+exit=127
+## root
+uid=1000(pani-malar-siba) gid=1000(pani-malar-siba) groups=1000(pani-malar-siba),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),111(lpadmin),114(lxd)
+sudo -n:
+sudo: interactive authentication is required
+exit=1
+## memory
+Mem:               6           5           0           0           2           1
+## python
+Python 3.14.4
+## ports 5000/8971/8554/1883
+port 5000 http=000
+port 8971 http=000
+port 8554 http=000
+port 1883 http=000
+## /opt/frigate
+ls: cannot access '/opt/frigate': No such file or directory
+ls: cannot access '/media/frigate': No such file or directory
+ls: cannot access '/config': No such file or directory
+## ffmpeg RTSP listen (no server)
+timeout: failed to execute process: No such file or directory (os error 2)
+exit=127
+## mosquitto
+not installed
+exit=0
+## git
+not installed
+## ffmpeg RTSP push attempt (no RTSP server)
+[tcp @ 0x757d240fb400] Connection to tcp://127.0.0.1:8554?timeout=0 failed: Connection refused
+[out#0/rtsp @ 0x296f5ec0] Could not write header (incorrect codec parameters ?): Connection refused
+[vf#0:0 @ 0x296fc180] Error sending frames to consumers: Connection refused
+[vf#0:0 @ 0x296fc180] Task finished with error code: -111 (Connection refused)
+[vf#0:0 @ 0x296fc180] Terminating thread with return code -111 (Connection refused)
+[out#0/rtsp @ 0x296f5ec0] Nothing was written into output file, because at least one of its streams received no packets.
+exit=145

@@ -1,0 +1,12 @@
+== LAB23 security verification
+8971 /api/config no auth: 401
+8971 /api/config bad token: 401
+8971 /api/config valid token: 200
+5000 from host (must fail): 000
+8554 restream exposed on host: 200
+8555 published: 2
+-- passwords in config: 0
+-- MQTT anonymous subscribe:
+frigate/available online
+-- MQTT anonymous publish (must be denied in secure setup):
+rc=0

@@ -1,0 +1,7 @@
+Lab 17 second run (Dec 14)
+Existing events file, no liveness data: sent 1 (evt-0), suppressed 7, audit_rows 1, liveness_rows 0, stats_alerts [].
+Live stats from Frigate (all cameras up): stats_alerts [], liveness_rows 0.
+Fake bad data 1, bad timestamp: run stops with TypeError "unsupported operand type(s) for //: 'str' and 'int'" and the database is left locked. This is a defect. No fix in this run.
+Fake bad data 2, fake dead stats (lab_cam 0.0 fps expected 5, dead_cam 0.0 fps expected 5, neg_cam 2.0 expected 2): stats_alerts = dead_cam and lab_cam only; neg_cam not alerted. Both alerts stored, liveness_rows 2.
+Offline event file: live-2 (label offline, dock) gives 1 liveness alert stored; live-1 and live-4 sent by the normal rule; live-3 (parking) suppressed by camera/label rule.
+Limit: browser push sent to a real phone or browser was not tested. No browser sign-up exists in this lab. Lab 17 stays PARTIAL.

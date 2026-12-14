@@ -1,0 +1,12 @@
+== LAB12 evidence assembly
+-- clips for event
+/media/frigate/recordings/2026-12-13/16/lab_cam
+/media/frigate/recordings/2026-12-13/16/lab_cam/33.53.mp4
+/media/frigate/recordings/2026-12-13/16/lab_cam/36.33.mp4
+/media/frigate/recordings/2026-12-13/16/lab_cam/35.33.mp4
+/media/frigate/recordings/2026-12-13/16/lab_cam/35.04.mp4
+-- export list
+{"success":false,"message":"Camera not found"}
+-- export files
+total 420
+-rw-r--r-- 1 root root 429349 Dec 13 22:06 lab_cam_20261213_220451-20261213_220501_25ryyt.mp4

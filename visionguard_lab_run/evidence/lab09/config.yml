@@ -1,0 +1,126 @@
+tls:
+  enabled: false
+
+go2rtc:
+  streams:
+    lab_cam:
+      - "exec:/usr/lib/ffmpeg/8.0/bin/ffmpeg -re -stream_loop -1 -i /media/frigate/lab/person.mp4 -an -c:v libx264 -preset veryfast -g 25 -f rtsp {{output}}"
+    neg_cam:
+      - "exec:/usr/lib/ffmpeg/8.0/bin/ffmpeg -re -stream_loop -1 -i /media/frigate/lab/neg.mp4 -an -c:v libx264 -preset veryfast -g 12 -f rtsp {{output}}"
+    flash_cam:
+      - "exec:/usr/lib/ffmpeg/8.0/bin/ffmpeg -re -stream_loop -1 -i /media/frigate/lab/flash.mp4 -an -c:v libx264 -preset veryfast -g 10 -f rtsp {{output}}"
+    dog_cam:
+      - "exec:/usr/lib/ffmpeg/8.0/bin/ffmpeg -re -stream_loop -1 -i /media/frigate/lab/dog.mp4 -an -c:v libx264 -preset veryfast -g 10 -f rtsp {{output}}"
+
+logger:
+  default: info
+  logs:
+    frigate.motion: debug
+    frigate.video: debug
+
+mqtt:
+  enabled: true
+  host: mosquitto
+
+cameras:
+  lab_cam:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/lab/person.mp4
+          input_args: -stream_loop -1 -re
+          roles:
+            - detect
+            - record
+    detect:
+      enabled: true
+      width: 768
+      height: 432
+      fps: 5
+    objects:
+      track:
+        - person
+    zones:
+      dock_person:
+        coordinates: 0,0,400,0,400,432,0,432
+      fence_line:
+        coordinates: 400,0,768,0,768,432,400,432
+    snapshots:
+      enabled: true
+      required_zones:
+        - dock_person
+    record:
+      enabled: true
+      continuous:
+        days: 2
+      motion:
+        days: 0
+  neg_cam:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/lab/neg.mp4
+          input_args: -stream_loop -1 -re
+          roles:
+            - detect
+    detect:
+      enabled: true
+      width: 768
+      height: 432
+      fps: 2
+    objects:
+      track:
+        - person
+  flash_cam:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/lab/person.mp4
+          input_args: -stream_loop -1 -re
+          roles:
+            - detect
+    detect:
+      enabled: true
+      width: 768
+      height: 432
+      fps: 5
+    motion:
+      threshold: 5
+      contour_area: 2
+      improve_contrast: false
+    objects:
+      track:
+        - person
+  dog_cam:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/lab/dog_black.mp4
+          input_args: -stream_loop -1 -re
+          roles:
+            - detect
+    detect:
+      enabled: true
+      width: 1280
+      height: 720
+      fps: 5
+    objects:
+      track:
+        - person
+        - dog
+    snapshots:
+      enabled: true
+  wave_cam:
+    ffmpeg:
+      inputs:
+        - path: /media/frigate/lab/wave.mp4
+          input_args: -stream_loop -1 -re
+          roles:
+            - detect
+    detect:
+      enabled: true
+      width: 768
+      height: 432
+      fps: 5
+    objects:
+      track:
+        - person
+    snapshots:
+      enabled: true
+version: 0.18-0

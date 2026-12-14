@@ -1,0 +1,6 @@
+[
+ {"id":"live-1","camera":"dock","label":"person","zones":["dock_person"],"start_time":64800},
+ {"id":"live-2","camera":"dock","label":"offline","zones":[],"start_time":64810,"payload":"offline"},
+ {"id":"live-3","camera":"parking","label":"person","zones":["lot"],"start_time":64820},
+ {"id":"live-4","camera":"fence","label":"person","zones":["fence_line"],"start_time":64830}
+]

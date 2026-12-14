@@ -1,0 +1,21 @@
+== LAB04 worker map
+14
+409:    def start_detectors(self) -> None:
+451:    def start_ptz_autotracker(self) -> None:
+461:    def start_detected_frames_processor(self) -> None:
+471:    def start_video_output_processor(self) -> None:
+477:    def start_camera_processor(self) -> None:
+489:    def start_audio_processor(self) -> None:
+496:    def start_timeline_processor(self) -> None:
+502:    def start_event_processor(self) -> None:
+510:    def start_event_cleanup(self) -> None:
+514:    def start_record_cleanup(self) -> None:
+518:    def start_storage_maintainer(self) -> None:
+522:    def start_stats_emitter(self) -> None:
+537:    def start_analytics_reporter(self) -> None:
+546:    def start_watchdog(self) -> None:
+src/frigate-5cbfe3b/frigate/video/ffmpeg.py:52:    shm_frame_count: int,
+src/frigate-5cbfe3b/frigate/video/ffmpeg.py:117:        frame_index = 0 if frame_index == shm_frame_count - 1 else frame_index + 1
+src/frigate-5cbfe3b/frigate/video/ffmpeg.py:145:        shm_frame_count: int,
+src/frigate-5cbfe3b/frigate/video/ffmpeg.py:158:        self.shm_frame_count = shm_frame_count
+26:    def publish(self, topic: str, payload: Any, retain: bool = False) -> None:

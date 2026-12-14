@@ -1,0 +1,9 @@
+== LAB14 API verification
+8971 no auth: 401 0.002543s
+8971 auth cookie: 200 0.007644s
+8971 stats: 200 0.006311s
+5000 config internal: 200 0.005510s
+5000 events: 200 0.005930s
+export POST: 202 0.012688s
+
+{"success":true,"message":"Export queued.","export_id":"lab_cam_25ryyt","status":"queued"}

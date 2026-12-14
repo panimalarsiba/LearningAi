@@ -1,0 +1,2 @@
+2026-12-13 22:12:50.662004296  [2026-12-13 22:12:50] frigate.comms.mqtt             ERROR   : MQTT disconnected
+2026-12-13 22:12:50.662004296  [2026-12-13 22:12:50] frigate.comms.mqtt             ERROR   : MQTT disconnected

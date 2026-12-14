@@ -1,0 +1,12 @@
+== LAB05 orientation
+frigate entries: 40
+105:class FrigateApp:
+src/frigate-5cbfe3b/frigate/app.py
+src/frigate-5cbfe3b/frigate/test/test_webpush_camera_monitoring.py
+src/frigate-5cbfe3b/frigate/test/test_webpush_send_guard.py
+src/frigate-5cbfe3b/frigate/test/test_comms_thread_safety.py
+# Deliberately no X-Frame-Options or CSP frame-ancestors: HA's Webpage card and
+# iframe panels frame Frigate cross-origin, and either would break them
+# silently. Bind-mount this file to add your own.
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;

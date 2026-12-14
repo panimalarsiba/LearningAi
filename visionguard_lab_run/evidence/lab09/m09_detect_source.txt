@@ -1,0 +1,14 @@
+src/frigate-5cbfe3b/frigate/config/config.py:1237:            # Default max_disappeared configuration
+src/frigate-5cbfe3b/frigate/config/config.py:1238:            max_disappeared = camera_config.detect.fps * 5
+src/frigate-5cbfe3b/frigate/config/config.py:1239:            if camera_config.detect.max_disappeared is None:
+src/frigate-5cbfe3b/frigate/config/config.py:1240:                camera_config.detect.max_disappeared = max_disappeared
+src/frigate-5cbfe3b/frigate/config/camera/detect.py:82:    max_disappeared: int | None = Field(
+{
+ "cpu": {
+  "inference_speed": 19.57,
+  "detection_start": 1797179676.466904,
+  "pid": 717,
+  "cpu": "205.1",
+  "mem": "2.2"
+ }
+}

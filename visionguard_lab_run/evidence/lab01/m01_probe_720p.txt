@@ -1,0 +1,7 @@
+[STREAM]
+codec_name=h264
+width=1280
+height=720
+avg_frame_rate=25/1
+bit_rate=78707
+[/STREAM]

@@ -1,0 +1,8 @@
+Lab 15/23 second run (Dec 14): MQTT security enabled
+mosquitto.conf: allow_anonymous false, password_file, acl_file (user frigate, frigate/#)
+Frigate mqtt: user frigate + password set
+compose: 8554/8555 bound to 127.0.0.1 only (verified with ss: LISTEN 127.0.0.1:8554, 127.0.0.1:8555)
+Anonymous publish: Connection Refused: not authorised (rc=5)
+Authorised publish (frigate user): ok rc=0
+Anonymous subscribe: refused rc=5
+Note: password file needed owner mosquitto + mode 600; read-only config mount blocked creation, mount made writable.

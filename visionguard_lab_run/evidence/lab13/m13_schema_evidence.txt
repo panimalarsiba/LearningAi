@@ -1,0 +1,17 @@
+tables: ['event', 'export', 'exportcase', 'migratehistory', 'previews', 'recordings', 'regions', 'reviewsegment', 'sqlite_sequence', 'timeline', 'trigger', 'user', 'userreviewstatus']
+event count: 55
+('lab_cam', 'person', 55, '2026-12-13', '2026-12-13')
+16:class Event(Model):
+53:class Timeline(Model):
+62:class Regions(Model):
+68:class Recordings(Model):
+90:class ExportCase(Model):
+98:class Export(Model):
+116:class ReviewSegment(Model):
+126:class UserReviewStatus(Model):
+135:class Previews(Model):
+145:class RecordingsToDelete(Model):
+152:class User(Model):
+175:class Trigger(Model):
+190:class Notice(Model):
+204:class NoticeStats(Model):

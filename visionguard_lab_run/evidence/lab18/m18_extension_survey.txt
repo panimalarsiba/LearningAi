@@ -1,0 +1,43 @@
+== LAB18 extension survey
+import logging
+import queue
+import threading
+import time
+from abc import ABC, abstractmethod
+from collections import deque
+from multiprocessing import Queue, Value
+from multiprocessing.synchronize import Event as MpEvent
+from typing import Any
+
+import numpy as np
+import zmq
+
+from frigate.comms.object_detector_signaler import (
+    ObjectDetectorPublisher,
+    ObjectDetectorSubscriber,
+)
+from frigate.config import FrigateConfig
+from frigate.const import PROCESS_PRIORITY_HIGH
+from frigate.detectors import create_detector
+from frigate.detectors.detector_config import (
+    BaseDetectorConfig,
+    InputDTypeEnum,
+    ModelConfig,
+)
+from frigate.util.builtin import EventsPerSecond, InferenceSpeed, load_labels
+from frigate.util.image import SharedMemoryFrameManager, UntrackedSharedMemory
+from frigate.util.process import FrigateProcess
+
+from .util import tensor_transform
+__init__.py
+azure-openai.py
+gemini.py
+llama_cpp.py
+ollama.py
+openai.py
+api.md
+home-assistant.md
+homekit.md
+mqtt.md
+plus.md
+third_party_extensions.md

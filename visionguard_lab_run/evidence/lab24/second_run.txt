@@ -1,0 +1,6 @@
+Lab 24 second run, 5 cameras active (Dec 14)
+full_system CPU 33.3%; frigate.detector:cpu 215.7% (avg 228); process lab_cam 5.8%, flash_cam 14.9%, dog_cam 8.4%, wave_cam 10.3%
+inference_speed 18.38 ms
+det fps: lab_cam 3.4, neg_cam 0.0 (no motion/no people), flash_cam 14.1, dog_cam 5.1, wave_cam 7.6
+cam fps ~5.0-5.1 active cameras, 2.0 neg_cam
+Interpretation: detector process is the CPU bottleneck; load grows roughly linearly with active cameras. neg_cam costs ~0 because motion gate blocks detection.

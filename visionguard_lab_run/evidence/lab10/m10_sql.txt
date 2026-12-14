@@ -1,0 +1,6 @@
+db /config/frigate.db
+('1797179676.499279-enytxa', 'person', 'lab_cam', 1797179676.499279, None, None, '["dock_person"]', 1, 1)
+('1797179637.087073-jwzu9w', 'person', 'lab_cam', 1797179637.087073, 1797179647.251293, None, '["fence_line"]', 1, 0)
+('1797179622.250568-fz7ykb', 'person', 'lab_cam', 1797179622.250568, 1797179632.917825, None, '["dock_person"]', 1, 1)
+('1797179583.251018-99oy4s', 'person', 'lab_cam', 1797179583.251018, 1797179593.501923, None, '["fence_line"]', 1, 0)
+('1797179568.501234-z8bpyx', 'person', 'lab_cam', 1797179568.501234, 1797179578.837295, None, '["dock_person"]', 1, 1)

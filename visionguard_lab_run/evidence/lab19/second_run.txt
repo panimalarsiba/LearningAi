@@ -1,0 +1,6 @@
+Lab 19 second run (Dec 14)
+No Ollama model exists on this machine (no ollama command, nothing on port 11434). No model called.
+Plain summary text added to the prototype (deterministic, same input gives same text).
+Positive file: 2 incidents (person dock+fence merged, dog alone), summaries present, schema VALID for both.
+Negative file: 3 incidents, summaries present, schema VALID for all three.
+Limit: summary text is made by rules, not by a model. Lab 19 stays PARTIAL.

@@ -1,0 +1,6 @@
+2026-12-13 22:01:07.410837658  22:01:07.410 INF go2rtc platform=linux/amd64 revision=b5948cf version=1.9.14
+2026-12-13 22:01:07.410842015  22:01:07.410 INF config path=/config/go2rtc_homekit.yml
+2026-12-13 22:01:07.411481956  22:01:07.411 INF [rtsp] listen addr=:8554
+2026-12-13 22:01:09.740929177  [2026-12-13 22:01:09] frigate.app                    INFO    : go2rtc process pid: 123
+2026-12-13 22:01:16.003717446  [INFO] Starting go2rtc healthcheck service...
+2026-12-13 22:04:45.837967641  127.0.0.1 - - [13/Dec/2026:22:04:45 +0530] "GET /api/go2rtc/streams HTTP/1.1" 200 3087 "-" "curl/7.88.1" "-" request_time="0.010" upstream_response_time="0.007"

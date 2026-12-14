@@ -1,0 +1,38 @@
+== LAB02 capability map
+commit: tarball 5cbfe3b (no .git)
+4:VERSION = 0.19.0
+16:	echo 'VERSION = "$(VERSION)-$(COMMIT_HASH)"' > frigate/version.py
+detector files: 15
+base_communicator.py
+config_updater.py
+detections_updater.py
+dispatcher.py
+embeddings_updater.py
+event_metadata_updater.py
+events_updater.py
+inter_process.py
+mqtt.py
+object_detector_signaler.py
+recordings_updater.py
+review_updater.py
+runtime_state.py
+webpush.py
+ws.py
+zmq_proxy.py
+48:| `8971` | Authenticated UI and API access without TLS. Reverse proxies should use this port.                                                                                         |
+371:    -p 8971:8971 \
+The MIT License
+App.tsx
+api
+assets
+components
+context
+env.ts
+-- negative: nonexistent path
+ls: cannot access 'src/frigate-5cbfe3b/frigate/nope': No such file or directory
+rc=2
+-- 8971 doc lines
+48:| `8971` | Authenticated UI and API access without TLS. Reverse proxies should use this port.                                                                                         |
+371:    -p 8971:8971 \
+-- detector entries: 15 (14 backends + __init__)
+-- start_* methods: 14 (handbook text says 12)

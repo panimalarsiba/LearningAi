@@ -1,0 +1,11 @@
+== LAB22 ops dashboard
+-- stats capture 20261213T164216Z
+detectors {"cpu": {"inference_speed": 22.07, "detection_start": 1797180122.888271, "pid": 726, "cpu": "142.7", "mem": "2.2"}}
+cpu 20.2
+cams {'lab_cam': (21.7, 5.0), 'neg_cam': (0.0, 2.0)}
+-- prometheus metrics
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 42961.0
+python_gc_objects_collected_total{generation="1"} 8403.0
+python_gc_objects_collected_total{generation="2"} 989.0

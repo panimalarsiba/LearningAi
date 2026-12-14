@@ -1,0 +1,21 @@
+# Lab 09 detector config truth (static part)
+## detect.py fps/max_disappeared
+71:    fps: int = Field(
+79:        description="Number of consecutive detection hits required before creating a tracked object. Increase to reduce false initializations. Default value is fps divided by 2.",
+82:    max_disappeared: int | None = Field(
+## fps field definition
+68-        title="Detect scene",
+69-        description="The environment this camera looks at, used to pick which of the configured models runs on it. Cameras left on 'default' run the model configured with a scene of 'default'.",
+70-    )
+71:    fps: int = Field(
+72-        default=5,
+73-        title="Detect FPS",
+74-        description="Desired frames per second to run detection on; lower values reduce CPU usage (recommended value is 5, only set higher - at most 10 - if tracking extremely fast moving objects).",
+75-    )
+76-    min_initialized: int | None = Field(
+77-        default=None,
+78-        title="Minimum initialization frames",
+79-        description="Number of consecutive detection hits required before creating a tracked object. Increase to reduce false initializations. Default value is fps divided by 2.",
+## negative: stats endpoint unavailable
+http=000
+curl exit=7

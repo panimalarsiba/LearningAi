@@ -1,0 +1,4 @@
+-- export API response
+{"success":true,"message":"Export queued.","export_id":"lab_cam_25ryyt","status":"queued"}
+-- export file + hash
+3651cec028995d7cc3232b2a6e63d78580bf47c26132d564d36083f60bf003da  /media/frigate/exports/lab_cam_20261213_220451-20261213_220501_25ryyt.mp4

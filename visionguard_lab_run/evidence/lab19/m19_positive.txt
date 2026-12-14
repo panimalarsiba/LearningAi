@@ -1,0 +1,38 @@
+{
+  "incidents": [
+    {
+      "incident_id": "inc-a1",
+      "label": "person",
+      "camera": "dock",
+      "cameras": [
+        "dock",
+        "fence"
+      ],
+      "evidence_ids": [
+        "a1",
+        "b1"
+      ],
+      "window": [
+        100,
+        110
+      ]
+    },
+    {
+      "incident_id": "inc-a2",
+      "label": "dog",
+      "camera": "dock",
+      "cameras": [
+        "dock"
+      ],
+      "evidence_ids": [
+        "a2"
+      ],
+      "window": [
+        112,
+        112
+      ]
+    }
+  ]
+}
+schema inc-a1: VALID
+schema inc-a2: VALID

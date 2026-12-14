@@ -1,0 +1,10 @@
+== LAB09 negative: neg_cam (no person clip) with person threshold 0.1 over 90s
+{
+ "window_s": 90,
+ "new_events": 14,
+ "by_camera_zone": {
+  "('lab_cam', ('dock_person',))": 8,
+  "('lab_cam', ('dock_person', 'fence_line'))": 2,
+  "('lab_cam', ('fence_line',))": 4
+ }
+}

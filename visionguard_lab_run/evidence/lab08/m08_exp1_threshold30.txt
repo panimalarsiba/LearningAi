@@ -1,0 +1,10 @@
+== LAB08 experiment 1: motion threshold 30 (default), continuous-people clip
+{
+ "window_s": 60,
+ "new_events": 8,
+ "by_camera_zone": {
+  "('lab_cam', ('dock_person',))": 5,
+  "('lab_cam', ('fence_line',))": 2,
+  "('lab_cam', ('dock_person', 'fence_line'))": 1
+ }
+}

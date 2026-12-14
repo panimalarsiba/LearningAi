@@ -1,0 +1,6 @@
+== LAB15 MQTT capture
+frigate/dummy_camera/enabled/state OFF
+frigate/dummy_camera/recordings/state OFF
+frigate/dummy_camera/snapshots/state OFF
+frigate/events {"before": {"id": "1797180223.86666-ovl5bz", "camera": "lab_cam", "frame_time": 1797180224.115863, "snapshot": {"frame_time": 1797180224.115863, "box": [611, 178, 666, 268], "area": 4950, "region": [448, 70, 768, 390], "score": 0.76953125, "attributes": [], "current_estimated_speed": 0, "velocity_angle": 0, "path_data": [], "recognized_license_plate": null, "recognized_license_plate_score": null}, "snapshot_clean": true, "label": "person", "sub_label": null, "top_score": 0.76953125, "false_positive": false, "start_time": 1797180223.86666, "end_time": null, "score": 0.76953125, "
+frigate/events {"before": {"id": "1797180223.86666-ovl5bz", "camera": "lab_cam", "frame_time": 1797180224.280785, "snapshot": {"frame_time": 1797180224.115863, "box": [611, 178, 666, 268], "area": 4950, "region": [448, 70, 768, 390], "score": 0.76953125, "attributes": [], "current_estimated_speed": 0, "velocity_angle": 0, "path_data": [], "recognized_license_plate": null, "recognized_license_plate_score": null}, "snapshot_clean": true, "label": "person", "sub_label": null, "top_score": 0.76953125, "false_positive": false, "start_time": 1797180223.86666, "end_time": null, "score": 0.75390625, "

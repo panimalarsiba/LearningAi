@@ -1,0 +1,26 @@
+[
+ {
+  "id": "c1",
+  "camera": "dock",
+  "label": "person",
+  "start_time": 100
+ },
+ {
+  "id": "c2",
+  "camera": "parking",
+  "label": "person",
+  "start_time": 105
+ },
+ {
+  "id": "c3",
+  "camera": "fence",
+  "label": "person",
+  "start_time": 140
+ },
+ {
+  "id": "c4",
+  "camera": "fence",
+  "label": "person",
+  "start_time": 101
+ }
+]

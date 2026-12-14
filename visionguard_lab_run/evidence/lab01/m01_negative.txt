@@ -1,0 +1,13 @@
+== negative 1: missing file
+/tmp/nope.mp4: No such file or directory
+rc=1
+== negative 2: text file
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xeb69a40] moov atom not found
+/tmp/fake.mp4: Invalid data found when processing input
+rc=1
+== negative 3: audio stream on video-only
+rc=0
+== negative 4: unknown field
+[STREAM]
+[/STREAM]
+rc=0

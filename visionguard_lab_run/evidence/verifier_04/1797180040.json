@@ -1,0 +1,20 @@
+{
+  "verifier": "verifier_04_detection",
+  "passed": true,
+  "positive": {
+    "event_id": "1797180044.696986-jgtp4s",
+    "camera": "lab_cam",
+    "label": "person",
+    "zones": [
+      "dock_person"
+    ]
+  },
+  "api_db_agree": true,
+  "negative": {
+    "neg_cam_person_events": 0
+  },
+  "evidence_files": [
+    "evidence/lab21/verifier_04.json"
+  ],
+  "window_s": 40
+}

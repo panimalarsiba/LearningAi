@@ -1,0 +1,4 @@
+fake.mp4 0.0 kbps 0.0 MB/day
+test_360p.mp4 45.54 kbps 469.1 MB/day
+test_720p_h265.mp4 58.31 kbps 600.6 MB/day
+test_720p.mp4 81.81 kbps 842.6 MB/day

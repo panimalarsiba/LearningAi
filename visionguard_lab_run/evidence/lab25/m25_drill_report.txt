@@ -1,0 +1,21 @@
+== LAB25 DR drill (config volume destroyed and restored)
+backup: 439341 bytes
+frigate Up 3 minutes (healthy)
+mosquitto Up 3 minutes
+users/login after restore: 200
+events API after restore: 200
+cameras:
+['lab_cam', 'neg_cam']
+recordings present: 239
+-- watchdog kill -9 proof
+capture_pid before: 870
+capture_pid after: 870
+-- watchdog kill -9 proof
+killed pid: 870
+lab_cam capture/ffmpeg pid after: 870 924
+    866 frigate.capture:lab_ca
+   1065 frigate.capture:neg_ca
+   1386 sh -c ps -o pid,args |
+   1393 grep capture:
+kill -9 capture process: no watchdog restart within 120s (camera silently dead, stats stale).
+recovery action used: docker restart frigate.

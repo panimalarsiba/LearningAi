@@ -1,0 +1,51 @@
+== LAB06 ps
+    PID    PPID     ELAPSED CMD
+      1       0       03:40 /package/admin/s6/command/s6-svscan -d4 -- /run/service
+     17       1       03:39 s6-supervise s6-linux-init-shutdownd
+     18      17       03:39 /package/admin/s6-linux-init/command/s6-linux-init-shutdownd -d3 -c /run/s6/basedir -g 3000 -C -B
+     27       1       03:39 s6-supervise nginx
+     28       1       03:39 s6-supervise frigate
+     29       1       03:39 s6-supervise go2rtc
+     30       1       03:39 s6-supervise s6rc-oneshot-runner
+     31       1       03:39 s6-supervise frigate-log
+     32       1       03:39 s6-supervise nginx-log
+     33       1       03:39 s6-supervise certsync-log
+     34       1       03:39 s6-supervise certsync
+     35       1       03:39 s6-supervise go2rtc-healthcheck
+     36       1       03:39 s6-supervise go2rtc-log
+     37       1       03:39 s6-supervise s6rc-fdholder
+     48      37       03:39 /package/admin/s6-2.13.2.0/command/s6-fdholderd -1 -n 256 -i data/rules
+     49      30       03:39 /package/admin/s6/command/s6-ipcserverd -1 -- /package/admin/s6/command/s6-ipcserver-access -v0 -E -l0 -i data/rules -- /package/admin/s6/command/s6-sudod -t 30000 -- /package/admin/s6-rc/command/s6-rc-oneshot-run -l ../.. --
+    123      29       03:39 /usr/local/go2rtc/bin/go2rtc -config=/config/go2rtc_homekit.yml -config=/dev/shm/go2rtc.yaml
+    136      35       03:39 bash ./run.user go2rtc-healthcheck
+    137      28       03:39 python3 -u -m frigate
+    143      27       03:39 nginx: master process nginx
+    222     143       03:39 nginx: worker process
+    223     143       03:39 nginx: worker process
+    224     143       03:39 nginx: worker process
+    225     143       03:39 nginx: worker process
+    226     143       03:39 nginx: cache manager process
+    396      34       03:38 bash ./run.user certsync
+    449     396       03:37 sleep 9999
+    450     137       03:37 python3 -u -m frigate
+    456     137       03:37 /usr/bin/python3 -Wignore:::numpy.core.getlimits -c from multiprocessing.resource_tracker import main;main(4)
+    631     137       03:37 /usr/bin/python3 -Wignore:::numpy.core.getlimits -c from multiprocessing.forkserver import main; main(27, 28, ['sqlite3', 'numpy', 'cv2', 'peewee', 'zmq', 'ruamel.yaml', 'frigate.camera.maintainer'], **{'sys_path': ['/opt/frigate', '/usr/lib/python311.zip', '/usr/lib/python3.11', '/usr/lib/python3.11/lib-dynload', '/usr/local/lib/python3.11/dist-packages', '/usr/lib/python3/dist-packages']})
+    654     631       03:36 frigate.recording_manager
+    667     631       03:36 frigate.review_segment_manager
+    677     631       03:35 frigate.embeddings_manager
+    717     631       03:35 frigate.detector:cpu
+    749     631       03:35 frigate.output
+    779     631       03:35 frigate.audio_manager
+    801     631       03:35 frigate.process:lab_cam
+    866     631       03:35 frigate.capture:lab_cam
+    911     749       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 768x432 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
+    923     866       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent FFmpeg Frigate/0.18.4-e078001 -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 10000000 -use_wallclock_as_timestamps 1 -i rtsp://127.0.0.1:8554/lab_cam -f segment -segment_time 10 -segment_format mp4 -reset_timestamps 1 -strftime 1 -c:v copy -c:a aac /tmp/cache/lab_cam@%Y%m%d%H%M%S%z.mp4 -r 5 -vf fps=5,scale=768:432 -threads 2 -f rawvideo -pix_fmt yuv420p pipe:
+    927     749       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 768x432 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
+    941     749       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -threads 1 -f rawvideo -pix_fmt yuv420p -video_size 1280x720 -i pipe: -threads 1 -f mpegts -s 1280x720 -codec:v mpeg1video -q 8 -bf 0 pipe:
+    954     631       03:35 frigate.process:neg_cam
+    955     123       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -re -stream_loop -1 -i /media/frigate/lab/person.mp4 -an -c:v libx264 -preset veryfast -g 25 -f rtsp rtsp://127.0.0.1:8554/25c245d7c45294f525d9ef4109128e04
+   1065     631       03:35 frigate.capture:neg_cam
+   1118    1065       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -hide_banner -loglevel warning -threads 2 -user_agent FFmpeg Frigate/0.18.4-e078001 -avoid_negative_ts make_zero -fflags +genpts+discardcorrupt -rtsp_transport tcp -timeout 10000000 -use_wallclock_as_timestamps 1 -i rtsp://127.0.0.1:8554/neg_cam -r 2 -vf fps=2,scale=768:432 -threads 2 -f rawvideo -pix_fmt yuv420p pipe:
+   1126     123       03:35 /usr/lib/ffmpeg/8.0/bin/ffmpeg -re -stream_loop -1 -i /media/frigate/lab/neg.mp4 -an -c:v libx264 -preset veryfast -g 12 -f rtsp rtsp://127.0.0.1:8554/9ca69f672e23fd1491df01fb3e797e7f
+   2312     136       00:29 sleep 30s
+   2494    2487       00:00 ps -o pid,ppid,etime,cmd

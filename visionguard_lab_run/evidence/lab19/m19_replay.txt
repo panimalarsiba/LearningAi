@@ -1,0 +1,93 @@
+-- lab19 rerun 2026-12-13T17:51:41Z
+{
+  "incidents": [
+    {
+      "incident_id": "inc-a1",
+      "label": "person",
+      "camera": "dock",
+      "cameras": [
+        "dock",
+        "fence"
+      ],
+      "evidence_ids": [
+        "a1",
+        "b1"
+      ],
+      "window": [
+        100,
+        110
+      ]
+    },
+    {
+      "incident_id": "inc-a2",
+      "label": "dog",
+      "camera": "dock",
+      "cameras": [
+        "dock"
+      ],
+      "evidence_ids": [
+        "a2"
+      ],
+      "window": [
+        112,
+        112
+      ]
+    }
+  ]
+}
+schema inc-a1: VALID
+schema inc-a2: VALID
+{
+  "incidents": [
+    {
+      "incident_id": "inc-c1",
+      "label": "person",
+      "camera": "dock",
+      "cameras": [
+        "dock",
+        "fence"
+      ],
+      "evidence_ids": [
+        "c1",
+        "c4"
+      ],
+      "window": [
+        100,
+        101
+      ]
+    },
+    {
+      "incident_id": "inc-c2",
+      "label": "person",
+      "camera": "parking",
+      "cameras": [
+        "parking"
+      ],
+      "evidence_ids": [
+        "c2"
+      ],
+      "window": [
+        105,
+        105
+      ]
+    },
+    {
+      "incident_id": "inc-c3",
+      "label": "person",
+      "camera": "fence",
+      "cameras": [
+        "fence"
+      ],
+      "evidence_ids": [
+        "c3"
+      ],
+      "window": [
+        140,
+        140
+      ]
+    }
+  ]
+}
+schema inc-c1: VALID
+schema inc-c2: VALID
+schema inc-c3: VALID
